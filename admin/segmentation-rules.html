@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>CGPA Segmentation Rules - EduSys</title>
+    <link rel="stylesheet" href="../vendors/feather/feather.css">
+    <link rel="stylesheet" href="../vendors/ti-icons/css/themify-icons.css">
+    <link rel="stylesheet" href="../vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="../css/vertical-layout-light/style.css">
+    <link rel="shortcut icon" href="../images/favicon.png" />
+    <style>
+        .rule-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .rule-card.success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .rule-card.warning {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .rule-card.info {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-scroller">
+        <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+            <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+                <a class="navbar-brand brand-logo mr-5" href="../dashboard.html"><img src="../images/logo.svg"
+                        class="mr-2" alt="logo" /></a>
+                <a class="navbar-brand brand-logo-mini" href="../dashboard.html"><img src="../images/logo-mini.svg"
+                        alt="logo" /></a>
+            </div>
+            <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+                <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+                    <span class="icon-menu"></span>
+                </button>
+                <ul class="navbar-nav navbar-nav-right">
+                    <li class="nav-item nav-profile dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown">
+                            <img src="../images/faces/face28.jpg" alt="profile" />
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right navbar-dropdown"
+                            aria-labelledby="profileDropdown">
+                            <a class="dropdown-item"><i class="ti-settings text-primary"></i> Settings</a>
+                            <a class="dropdown-item"><i class="ti-power-off text-primary"></i> Logout</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="container-fluid page-body-wrapper">
+            <nav class="sidebar sidebar-offcanvas" id="sidebar">
+                <ul class="nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../dashboard.html">
+                            <i class="icon-grid menu-icon"></i>
+                            <span class="menu-title">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#courses-menu" aria-expanded="false"
+                            aria-controls="courses-menu">
+                            <i class="icon-paper menu-icon"></i>
+                            <span class="menu-title">Courses</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse" id="courses-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="../courses/courses.html">All Courses</a>
+                                </li>
+                                <li class="nav-item"> <a class="nav-link" href="../courses/course-upload.html">Upload
+                                        Course</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#quiz-menu" aria-expanded="false"
+                            aria-controls="quiz-menu">
+                            <i class="icon-help menu-icon"></i>
+                            <span class="menu-title">Quizzes</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse" id="quiz-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="../quizzes/quiz-management.html">Manage
+                                        Quizzes</a></li>
+                                <li class="nav-item"> <a class="nav-link" href="../quizzes/quiz-builder.html">Create
+                                        Quiz</a></li>
+                                <li class="nav-item"> <a class="nav-link"
+                                        href="../quizzes/checkpoint-manager.html">Checkpoints</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#student-menu" aria-expanded="false"
+                            aria-controls="student-menu">
+                            <i class="icon-head menu-icon"></i>
+                            <span class="menu-title">Student View</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse" id="student-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="../student/student-courses.html">My
+                                        Courses</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="segmentation-rules.html">
+                            <i class="icon-cog menu-icon"></i>
+                            <span class="menu-title">CGPA Rules</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="main-panel">
+                <div class="content-wrapper">
+                    <div class="row">
+                        <div class="col-md-12 grid-margin">
+                            <div class="row">
+                                <div class="col-12 col-xl-8 mb-4 mb-xl-0">
+                                    <h3 class="font-weight-bold">CGPA-Based Segmentation Rules</h3>
+                                    <h6 class="font-weight-normal mb-0">Configure global video access rules based on
+                                        student CGPA</h6>
+                                </div>
+                                <div class="col-12 col-xl-4">
+                                    <div class="justify-content-end d-flex">
+                                        <button class="btn btn-primary btn-icon-text" onclick="addRule()">
+                                            <i class="ti-plus btn-icon-prepend"></i>
+                                            Add New Rule
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Info Alert -->
+                    <div class="row">
+                        <div class="col-md-12 grid-margin">
+                            <div class="alert alert-info" role="alert">
+                                <i class="ti-info-alt"></i>
+                                <strong>How CGPA Segmentation Works:</strong> <br>
+                                Define CGPA ranges and specify how many minutes of video content students in each range
+                                can access. These rules apply globally to all courses.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Current Rules -->
+                    <div class="row">
+                        <div class="col-md-8 grid-margin stretch-card">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="card-title">Active Segmentation Rules</h4>
+                                    <p class="card-description">Current CGPA-based video access policies</p>
+
+                                    <div id="rules-container">
+                                        <!-- Rule 1: Excellent -->
+                                        <div class="rule-card success">
+                                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                                <div>
+                                                    <h5 class="mb-2">🌟 Excellent Performance</h5>
+                                                    <p class="mb-0 opacity-75">Full video access for top performers</p>
+                                                </div>
+                                                <button class="btn btn-sm btn-light" onclick="editRule(this)">
+                                                    <i class="ti-pencil"></i>
+                                                </button>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <div class="form-group">
+                                                        <label class="text-white opacity-75">Min CGPA</label>
+                                                        <input type="number" class="form-control" value="4.5"
+                                                            step="0.01" min="0" max="5">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-group">
+                                                        <label class="text-white opacity-75">Max CGPA</label>
+                                                        <input type="number" class="form-control" value="5.0"
+                                                            step="0.01" min="0" max="5">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-group">
+                                                        <label class="text-white opacity-75">Duration (minutes)</label>
+                                                        <input type="number" class="form-control" value="60" min="1">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="mt-2">
+                                                <small class="opacity-75">Students in this range get unlimited access to
+                                                    all video content</small>
+                                            </div>
+                                        </div>
+
+                                        <!-- Rule 2: Good -->
+                                        <div class="rule-card info">
+                                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                                <div>
+                                                    <h5 class="mb-2">✨ Good Performance</h5>
+                                                    <p class="mb-0 opacity-75">Extended access for good students</p>
+                                                </div>
+                                                <button class="btn btn-sm btn-light" onclick="editRule(this)">
+                                                    <i class="ti-pencil"></i>
+                                                </button>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <div class="form-group">
+                                                        <label class="text-white opacity-75">Min CGPA</label>
+                                                        <input type="number" class="form-control" value="3.5"
+                                                            step="0.01" min="0" max="5">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-group">
+                                                        <label class="text-white opacity-75">Max CGPA</label>
+                                                        <input type="number" class="form-control" value="4.49"
+                                                            step="0.01" min="0" max="5">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-group">
+                                                        <label class="text-white opacity-75">Duration (minutes)</label>
+                                                        <input type="number" class="form-control" value="30" min="1">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="mt-2">
+                                                <small class="opacity-75">Students can watch up to 30 minutes of each
+                                                    video</small>
+                                            </div>
+                                        </div>
+
+                                        <!-- Rule 3: Basic -->
+                                        <div class="rule-card warning">
+                                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                                <div>
+                                                    <h5 class="mb-2">📚 Basic Access</h5>
+                                                    <p class="mb-0 opacity-75">Limited access to encourage improvement
+                                                    </p>
+                                                </div>
+                                                <button class="btn btn-sm btn-light" onclick="editRule(this)">
+                                                    <i class="ti-pencil"></i>
+                                                </button>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <div class="form-group">
+                                                        <label class="text-white opacity-75">Min CGPA</label>
+                                                        <input type="number" class="form-control" value="0.0"
+                                                            step="0.01" min="0" max="5">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-group">
+                                                        <label class="text-white opacity-75">Max CGPA</label>
+                                                        <input type="number" class="form-control" value="3.49"
+                                                            step="0.01" min="0" max="5">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-group">
+                                                        <label class="text-white opacity-75">Duration (minutes)</label>
+                                                        <input type="number" class="form-control" value="15" min="1">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="mt-2">
+                                                <small class="opacity-75">Students can watch up to 15 minutes of each
+                                                    video</small>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mt-4">
+                                        <button class="btn btn-primary mr-2" onclick="saveRules()">
+                                            <i class="ti-save"></i> Save All Rules
+                                        </button>
+                                        <button class="btn btn-outline-secondary" onclick="resetRules()">
+                                            <i class="ti-reload"></i> Reset to Default
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 grid-margin">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="card-title">Quick Actions</h4>
+                                    <div class="mt-3">
+                                        <button class="btn btn-outline-primary btn-block mb-2"
+                                            onclick="viewAffectedCourses()">
+                                            <i class="ti-eye"></i> View Affected Courses
+                                        </button>
+                                        <button class="btn btn-outline-info btn-block mb-2" onclick="exportRules()">
+                                            <i class="ti-download"></i> Export Rules
+                                        </button>
+                                        <button class="btn btn-outline-warning btn-block"
+                                            onclick="viewStudentDistribution()">
+                                            <i class="ti-pie-chart"></i> Student Distribution
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="card-body">
+                                    <h4 class="card-title">Statistics</h4>
+                                    <div class="mt-3">
+                                        <div class="d-flex justify-content-between mb-3">
+                                            <span class="text-muted">Total Students</span>
+                                            <strong>446</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-3">
+                                            <span class="text-muted">Excellent (4.5-5.0)</span>
+                                            <strong>89 (20%)</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-3">
+                                            <span class="text-muted">Good (3.5-4.49)</span>
+                                            <strong>223 (50%)</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <span class="text-muted">Basic (0.0-3.49)</span>
+                                            <strong>134 (30%)</strong>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card-body">
+                                    <h4 class="card-title">Rule Guidelines</h4>
+                                    <div class="mt-3">
+                                        <h6><i class="ti-info-alt text-info"></i> Best Practices</h6>
+                                        <ul class="text-muted">
+                                            <li>Ensure CGPA ranges don't overlap</li>
+                                            <li>Cover the full CGPA spectrum (0.0 - 5.0)</li>
+                                            <li>Higher CGPA should have longer durations</li>
+                                            <li>Consider motivating students to improve</li>
+                                        </ul>
+                                    </div>
+                                    <div class="mt-4">
+                                        <h6><i class="ti-stats-up text-success"></i> Impact</h6>
+                                        <p class="text-muted">These rules affect how students access video content
+                                            across all courses. Students are encouraged to improve their CGPA to unlock
+                                            more content.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="footer">
+                    <div class="d-sm-flex justify-content-center justify-content-sm-between">
+                        <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">Copyright © 2025
+                            EduFlipped. All rights reserved.</span>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script src="../vendors/js/vendor.bundle.base.js"></script>
+    <script src="../js/off-canvas.js"></script>
+    <script src="../js/hoverable-collapse.js"></script>
+    <script src="../js/template.js"></script>
+    <script src="../js/settings.js"></script>
+    <script src="../js/todolist.js"></script>
+    <script>
+        function addRule() {
+            const container = document.getElementById('rules-container');
+            const newRule = document.createElement('div');
+            newRule.className = 'rule-card';
+            newRule.innerHTML = `
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div>
+            <h5 class="mb-2">New Rule</h5>
+            <p class="mb-0 opacity-75">Define a new CGPA range</p>
+          </div>
+          <button class="btn btn-sm btn-light" onclick="this.parentElement.parentElement.parentElement.remove()">
+            <i class="ti-trash"></i>
+          </button>
+        </div>
+        <div class="row">
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="text-white opacity-75">Min CGPA</label>
+              <input type="number" class="form-control" value="0.0" step="0.01" min="0" max="5">
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="text-white opacity-75">Max CGPA</label>
+              <input type="number" class="form-control" value="5.0" step="0.01" min="0" max="5">
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="text-white opacity-75">Duration (minutes)</label>
+              <input type="number" class="form-control" value="10" min="1">
+            </div>
+          </div>
+        </div>
+        <div class="mt-2">
+          <small class="opacity-75">Configure access duration for this CGPA range</small>
+        </div>
+      `;
+            container.appendChild(newRule);
+        }
+
+        function editRule(button) {
+            const ruleCard = button.closest('.rule-card');
+            const inputs = ruleCard.querySelectorAll('input');
+            inputs.forEach(input => input.disabled = !input.disabled);
+            button.innerHTML = inputs[0].disabled ? '<i class="ti-pencil"></i>' : '<i class="ti-save"></i>';
+        }
+
+        function saveRules() {
+            const rules = [];
+            document.querySelectorAll('.rule-card').forEach(card => {
+                const inputs = card.querySelectorAll('input');
+                rules.push({
+                    minCGPA: parseFloat(inputs[0].value),
+                    maxCGPA: parseFloat(inputs[1].value),
+                    duration: parseInt(inputs[2].value)
+                });
+            });
+
+            localStorage.setItem('cgpaRules', JSON.stringify(rules));
+            alert('CGPA rules saved successfully!');
+        }
+
+        function resetRules() {
+            if (confirm('Are you sure you want to reset to default rules?')) {
+                location.reload();
+            }
+        }
+
+        function viewAffectedCourses() {
+            alert('This will show all courses affected by these rules');
+        }
+
+        function exportRules() {
+            const rules = [];
+            document.querySelectorAll('.rule-card').forEach(card => {
+                const inputs = card.querySelectorAll('input');
+                rules.push({
+                    minCGPA: parseFloat(inputs[0].value),
+                    maxCGPA: parseFloat(inputs[1].value),
+                    duration: parseInt(inputs[2].value)
+                });
+            });
+
+            const dataStr = JSON.stringify(rules, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'cgpa-rules.json';
+            link.click();
+        }
+
+        function viewStudentDistribution() {
+            alert('This will show a chart of student distribution across CGPA ranges');
+        }
+
+        // Disable inputs initially
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.rule-card input').forEach(input => {
+                input.disabled = true;
+            });
+        });
+    </script>
+</body>
+
+</html>

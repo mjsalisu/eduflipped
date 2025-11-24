@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Create New Course - EduSys</title>
+    <link rel="stylesheet" href="../vendors/feather/feather.css">
+    <link rel="stylesheet" href="../vendors/ti-icons/css/themify-icons.css">
+    <link rel="stylesheet" href="../vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="../css/vertical-layout-light/style.css">
+    <link rel="shortcut icon" href="../images/favicon.png" />
+</head>
+
+<body>
+    <div class="container-scroller">
+        <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+            <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+                <a class="navbar-brand brand-logo mr-5" href="../dashboard.html"><img src="../images/logo.svg"
+                        class="mr-2" alt="logo" /></a>
+                <a class="navbar-brand brand-logo-mini" href="../dashboard.html"><img src="../images/logo-mini.svg"
+                        alt="logo" /></a>
+            </div>
+            <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+                <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+                    <span class="icon-menu"></span>
+                </button>
+                <ul class="navbar-nav navbar-nav-right">
+                    <li class="nav-item nav-profile dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown">
+                            <img src="../images/faces/face28.jpg" alt="profile" />
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right navbar-dropdown"
+                            aria-labelledby="profileDropdown">
+                            <a class="dropdown-item"><i class="ti-settings text-primary"></i> Settings</a>
+                            <a class="dropdown-item"><i class="ti-power-off text-primary"></i> Logout</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="container-fluid page-body-wrapper">
+            <nav class="sidebar sidebar-offcanvas" id="sidebar">
+                <ul class="nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../dashboard.html">
+                            <i class="icon-grid menu-icon"></i>
+                            <span class="menu-title">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#courses-menu" aria-expanded="true"
+                            aria-controls="courses-menu">
+                            <i class="icon-paper menu-icon"></i>
+                            <span class="menu-title">Courses</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse show" id="courses-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="courses.html">All Courses</a></li>
+                                <li class="nav-item"> <a class="nav-link active" href="create-course.html">Create
+                                        Course</a></li>
+                                <li class="nav-item"> <a class="nav-link" href="upload-videos.html">Upload Videos</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#quiz-menu" aria-expanded="false"
+                            aria-controls="quiz-menu">
+                            <i class="icon-help menu-icon"></i>
+                            <span class="menu-title">Quizzes</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse" id="quiz-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="../quizzes/quiz-management.html">Manage
+                                        Quizzes</a></li>
+                                <li class="nav-item"> <a class="nav-link" href="../quizzes/quiz-builder.html">Create
+                                        Quiz</a></li>
+                                <li class="nav-item"> <a class="nav-link"
+                                        href="../quizzes/checkpoint-manager.html">Checkpoints</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#student-menu" aria-expanded="false"
+                            aria-controls="student-menu">
+                            <i class="icon-head menu-icon"></i>
+                            <span class="menu-title">Student View</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse" id="student-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="../student/student-courses.html">My
+                                        Courses</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../admin/segmentation-rules.html">
+                            <i class="icon-cog menu-icon"></i>
+                            <span class="menu-title">CGPA Rules</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="main-panel">
+                <div class="content-wrapper">
+                    <div class="row">
+                        <div class="col-md-12 grid-margin">
+                            <div class="row">
+                                <div class="col-12 col-xl-8 mb-4 mb-xl-0">
+                                    <h3 class="font-weight-bold">Create New Course</h3>
+                                    <h6 class="font-weight-normal mb-0">Set up a new course in the system</h6>
+                                </div>
+                                <div class="col-12 col-xl-4">
+                                    <div class="justify-content-end d-flex">
+                                        <a href="courses.html" class="btn btn-outline-secondary btn-icon-text">
+                                            <i class="ti-arrow-left btn-icon-prepend"></i>
+                                            Back to Courses
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="create-course-form">
+                        <div class="row">
+                            <!-- Course Information -->
+                            <div class="col-md-8 grid-margin stretch-card">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h4 class="card-title">Course Information</h4>
+                                        <div class="form-group">
+                                            <label for="course-title">Course Title *</label>
+                                            <input type="text" class="form-control" id="course-title"
+                                                placeholder="e.g., Introduction to Computer Science" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="course-code">Course Code *</label>
+                                            <input type="text" class="form-control" id="course-code"
+                                                placeholder="e.g., CSC101" required>
+                                            <small class="form-text text-muted">Unique identifier for this
+                                                course</small>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="course-description">Description *</label>
+                                            <textarea class="form-control" id="course-description" rows="4"
+                                                placeholder="Enter course description" required></textarea>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="course-department">Department *</label>
+                                                    <select class="form-control" id="course-department" required>
+                                                        <option value="">Select Department</option>
+                                                        <option value="Computer Science">Computer Science</option>
+                                                        <option value="Mathematics">Mathematics</option>
+                                                        <option value="Physics">Physics</option>
+                                                        <option value="Chemistry">Chemistry</option>
+                                                        <option value="Engineering">Engineering</option>
+                                                        <option value="Business Administration">Business Administration
+                                                        </option>
+                                                        <option value="Economics">Economics</option>
+                                                        <option value="Biology">Biology</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="course-level">Level *</label>
+                                                    <select class="form-control" id="course-level" required>
+                                                        <option value="">Select Level</option>
+                                                        <option value="100">100 Level</option>
+                                                        <option value="200">200 Level</option>
+                                                        <option value="300">300 Level</option>
+                                                        <option value="400">400 Level</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="credit-units">Credit Units *</label>
+                                                    <input type="number" class="form-control" id="credit-units" min="1"
+                                                        max="6" value="3" required>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="semester">Semester *</label>
+                                                    <select class="form-control" id="semester" required>
+                                                        <option value="">Select Semester</option>
+                                                        <option value="First">First Semester</option>
+                                                        <option value="Second">Second Semester</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Course Status & Details -->
+                            <div class="col-md-4 grid-margin stretch-card">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h4 class="card-title">Course Settings</h4>
+                                        <div class="form-group">
+                                            <label for="course-status">Status</label>
+                                            <select class="form-control" id="course-status">
+                                                <option value="draft">Draft</option>
+                                                <option value="active">Active</option>
+                                                <option value="archived">Archived</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="instructor-name">Instructor Name *</label>
+                                            <input type="text" class="form-control" id="instructor-name"
+                                                placeholder="Instructor name" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="academic-year">Academic Year *</label>
+                                            <input type="text" class="form-control" id="academic-year"
+                                                placeholder="e.g., 2024/2025" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="max-students">Max Students</label>
+                                            <input type="number" class="form-control" id="max-students"
+                                                placeholder="e.g., 100" min="1">
+                                        </div>
+                                    </div>
+
+                                    <div class="card-body">
+                                        <h4 class="card-title">CGPA Access Rules</h4>
+                                        <div class="alert alert-info" role="alert">
+                                            <small><i class="ti-info-alt"></i> CGPA-based video access rules are
+                                                configured globally by admin and will apply to all videos in this
+                                                course.</small>
+                                        </div>
+                                        <a href="../admin/segmentation-rules.html"
+                                            class="btn btn-sm btn-outline-primary btn-block">
+                                            <i class="ti-settings"></i> View Global Rules
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Buttons -->
+                        <div class="row">
+                            <div class="col-md-12">
+                                <button type="submit" class="btn btn-primary btn-lg mr-2">
+                                    <i class="ti-save"></i> Create Course
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-lg"
+                                    onclick="window.location.href='courses.html'">
+                                    Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <footer class="footer">
+                    <div class="d-sm-flex justify-content-center justify-content-sm-between">
+                        <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">Copyright © 2025
+                            EduFlipped. All rights reserved.</span>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script src="../vendors/js/vendor.bundle.base.js"></script>
+    <script src="../js/off-canvas.js"></script>
+    <script src="../js/hoverable-collapse.js"></script>
+    <script src="../js/template.js"></script>
+    <script src="../js/settings.js"></script>
+    <script src="../js/todolist.js"></script>
+    <script>
+        document.getElementById('create-course-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const courseData = {
+                title: document.getElementById('course-title').value,
+                code: document.getElementById('course-code').value,
+                description: document.getElementById('course-description').value,
+                department: document.getElementById('course-department').value,
+                level: document.getElementById('course-level').value,
+                creditUnits: document.getElementById('credit-units').value,
+                semester: document.getElementById('semester').value,
+                status: document.getElementById('course-status').value,
+                instructor: document.getElementById('instructor-name').value,
+                academicYear: document.getElementById('academic-year').value,
+                maxStudents: document.getElementById('max-students').value,
+                createdAt: new Date().toISOString()
+            };
+
+            // Save to localStorage
+            const courses = JSON.parse(localStorage.getItem('courses') || '[]');
+            courseData.id = Date.now();
+            courses.push(courseData);
+            localStorage.setItem('courses', JSON.stringify(courses));
+
+            alert('Course created successfully! You can now upload videos to this course.');
+            window.location.href = 'upload-videos.html?courseId=' + courseData.id;
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Quiz Builder - EduSys</title>
+    <link rel="stylesheet" href="../vendors/feather/feather.css">
+    <link rel="stylesheet" href="../vendors/ti-icons/css/themify-icons.css">
+    <link rel="stylesheet" href="../vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="../vendors/select2/select2.min.css">
+    <link rel="stylesheet" href="../vendors/select2-bootstrap-theme/select2-bootstrap.min.css">
+    <link rel="stylesheet" href="../css/vertical-layout-light/style.css">
+    <link rel="shortcut icon" href="../images/favicon.png" />
+    <style>
+        .question-card {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f8f9fa;
+        }
+
+        .option-item {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option-item.correct {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-scroller">
+        <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+            <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+                <a class="navbar-brand brand-logo mr-5" href="../dashboard.html"><img src="../images/logo.svg"
+                        class="mr-2" alt="logo" /></a>
+                <a class="navbar-brand brand-logo-mini" href="../dashboard.html"><img src="../images/logo-mini.svg"
+                        alt="logo" /></a>
+            </div>
+            <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+                <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+                    <span class="icon-menu"></span>
+                </button>
+                <ul class="navbar-nav navbar-nav-right">
+                    <li class="nav-item nav-profile dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown">
+                            <img src="../images/faces/face28.jpg" alt="profile" />
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right navbar-dropdown"
+                            aria-labelledby="profileDropdown">
+                            <a class="dropdown-item"><i class="ti-settings text-primary"></i> Settings</a>
+                            <a class="dropdown-item"><i class="ti-power-off text-primary"></i> Logout</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="container-fluid page-body-wrapper">
+            <nav class="sidebar sidebar-offcanvas" id="sidebar">
+                <ul class="nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../dashboard.html">
+                            <i class="icon-grid menu-icon"></i>
+                            <span class="menu-title">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#courses-menu" aria-expanded="false"
+                            aria-controls="courses-menu">
+                            <i class="icon-paper menu-icon"></i>
+                            <span class="menu-title">Courses</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse" id="courses-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="../courses/courses.html">All Courses</a>
+                                </li>
+                                <li class="nav-item"> <a class="nav-link" href="../courses/course-upload.html">Upload
+                                        Course</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#quiz-menu" aria-expanded="true"
+                            aria-controls="quiz-menu">
+                            <i class="icon-help menu-icon"></i>
+                            <span class="menu-title">Quizzes</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse show" id="quiz-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="quiz-management.html">Manage Quizzes</a>
+                                </li>
+                                <li class="nav-item"> <a class="nav-link active" href="quiz-builder.html">Create
+                                        Quiz</a></li>
+                                <li class="nav-item"> <a class="nav-link" href="checkpoint-manager.html">Checkpoints</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#student-menu" aria-expanded="false"
+                            aria-controls="student-menu">
+                            <i class="icon-head menu-icon"></i>
+                            <span class="menu-title">Student View</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse" id="student-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="../student/student-courses.html">My
+                                        Courses</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../admin/segmentation-rules.html">
+                            <i class="icon-cog menu-icon"></i>
+                            <span class="menu-title">CGPA Rules</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="main-panel">
+                <div class="content-wrapper">
+                    <div class="row">
+                        <div class="col-md-12 grid-margin">
+                            <div class="row">
+                                <div class="col-12 col-xl-8 mb-4 mb-xl-0">
+                                    <h3 class="font-weight-bold">Quiz Builder</h3>
+                                    <h6 class="font-weight-normal mb-0">Create interactive quizzes for your courses</h6>
+                                </div>
+                                <div class="col-12 col-xl-4">
+                                    <div class="justify-content-end d-flex">
+                                        <a href="quiz-management.html" class="btn btn-outline-secondary btn-icon-text">
+                                            <i class="ti-arrow-left btn-icon-prepend"></i>
+                                            Back to Quizzes
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="quiz-form">
+                        <div class="row">
+                            <!-- Quiz Settings -->
+                            <div class="col-md-8 grid-margin stretch-card">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h4 class="card-title">Quiz Information</h4>
+                                        <div class="form-group">
+                                            <label for="quiz-title">Quiz Title *</label>
+                                            <input type="text" class="form-control" id="quiz-title"
+                                                placeholder="Enter quiz title" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="quiz-description">Description</label>
+                                            <textarea class="form-control" id="quiz-description" rows="3"
+                                                placeholder="Enter quiz description"></textarea>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="quiz-course">Assign to Course *</label>
+                                            <select class="js-example-basic-single w-100" id="quiz-course" required>
+                                                <option value="">Select Course</option>
+                                                <option value="1">CSC101 - Introduction to Computer Science (100 Level)
+                                                </option>
+                                                <option value="2">CSC201 - Data Structures and Algorithms (200 Level)
+                                                </option>
+                                                <option value="3">CSC301 - Database Management Systems (300 Level)
+                                                </option>
+                                                <option value="4">CSC401 - Artificial Intelligence (400 Level)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Quiz Configuration -->
+                            <div class="col-md-4 grid-margin stretch-card">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h4 class="card-title">Quiz Settings</h4>
+                                        <div class="form-group">
+                                            <label for="time-limit">Time Limit (minutes)</label>
+                                            <input type="number" class="form-control" id="time-limit" value="15"
+                                                min="1">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="passing-score">Passing Score (%)</label>
+                                            <input type="number" class="form-control" id="passing-score" value="70"
+                                                min="0" max="100">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="quiz-status">Status</label>
+                                            <select class="form-control" id="quiz-status">
+                                                <option value="draft">Draft</option>
+                                                <option value="active">Active</option>
+                                                <option value="archived">Archived</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-check">
+                                            <label class="form-check-label">
+                                                <input type="checkbox" class="form-check-input" id="shuffle-questions">
+                                                Shuffle Questions
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <label class="form-check-label">
+                                                <input type="checkbox" class="form-check-input" id="show-answers">
+                                                Show Correct Answers After Submission
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Questions Section -->
+                        <div class="row">
+                            <div class="col-md-12 grid-margin stretch-card">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center mb-4">
+                                            <h4 class="card-title mb-0">Quiz Questions</h4>
+                                            <div>
+                                                <button type="button" class="btn btn-sm btn-primary"
+                                                    onclick="addQuestion('multiple-choice')">
+                                                    <i class="ti-plus"></i> Multiple Choice
+                                                </button>
+                                                <button type="button" class="btn btn-sm btn-info"
+                                                    onclick="addQuestion('true-false')">
+                                                    <i class="ti-plus"></i> True/False
+                                                </button>
+                                                <button type="button" class="btn btn-sm btn-success"
+                                                    onclick="addQuestion('short-answer')">
+                                                    <i class="ti-plus"></i> Short Answer
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <div id="questions-container">
+                                            <!-- Sample Question 1 -->
+                                            <div class="question-card" data-question-id="1">
+                                                <div class="question-header">
+                                                    <h5 class="mb-0">
+                                                        <span class="badge badge-primary">Question 1</span>
+                                                        <span class="badge badge-info ml-2">Multiple Choice</span>
+                                                    </h5>
+                                                    <button type="button" class="btn btn-sm btn-outline-danger"
+                                                        onclick="removeQuestion(this)">
+                                                        <i class="ti-trash"></i> Remove
+                                                    </button>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label>Question Text *</label>
+                                                    <textarea class="form-control" rows="2"
+                                                        placeholder="Enter your question"
+                                                        required>What is a variable in programming?</textarea>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label>Points</label>
+                                                    <input type="number" class="form-control" value="10" min="1">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label>Options</label>
+                                                    <div class="option-item correct">
+                                                        <input type="radio" name="correct-1" checked>
+                                                        <input type="text" class="form-control"
+                                                            value="A container for storing data values">
+                                                        <button type="button" class="btn btn-sm btn-outline-danger"
+                                                            onclick="this.parentElement.remove()">
+                                                            <i class="ti-close"></i>
+                                                        </button>
+                                                    </div>
+                                                    <div class="option-item">
+                                                        <input type="radio" name="correct-1">
+                                                        <input type="text" class="form-control" value="A type of loop">
+                                                        <button type="button" class="btn btn-sm btn-outline-danger"
+                                                            onclick="this.parentElement.remove()">
+                                                            <i class="ti-close"></i>
+                                                        </button>
+                                                    </div>
+                                                    <div class="option-item">
+                                                        <input type="radio" name="correct-1">
+                                                        <input type="text" class="form-control" value="A function">
+                                                        <button type="button" class="btn btn-sm btn-outline-danger"
+                                                            onclick="this.parentElement.remove()">
+                                                            <i class="ti-close"></i>
+                                                        </button>
+                                                    </div>
+                                                    <button type="button" class="btn btn-sm btn-outline-primary mt-2"
+                                                        onclick="addOption(this)">
+                                                        <i class="ti-plus"></i> Add Option
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <!-- Sample Question 2 -->
+                                            <div class="question-card" data-question-id="2">
+                                                <div class="question-header">
+                                                    <h5 class="mb-0">
+                                                        <span class="badge badge-primary">Question 2</span>
+                                                        <span class="badge badge-warning ml-2">True/False</span>
+                                                    </h5>
+                                                    <button type="button" class="btn btn-sm btn-outline-danger"
+                                                        onclick="removeQuestion(this)">
+                                                        <i class="ti-trash"></i> Remove
+                                                    </button>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label>Question Text *</label>
+                                                    <textarea class="form-control" rows="2"
+                                                        placeholder="Enter your question"
+                                                        required>Python is a compiled programming language.</textarea>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label>Points</label>
+                                                    <input type="number" class="form-control" value="5" min="1">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label>Correct Answer</label>
+                                                    <div class="form-check">
+                                                        <label class="form-check-label">
+                                                            <input type="radio" class="form-check-input" name="tf-2"
+                                                                value="true">
+                                                            True
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check">
+                                                        <label class="form-check-label">
+                                                            <input type="radio" class="form-check-input" name="tf-2"
+                                                                value="false" checked>
+                                                            False
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Buttons -->
+                        <div class="row">
+                            <div class="col-md-12">
+                                <button type="submit" class="btn btn-primary btn-lg mr-2">
+                                    <i class="ti-save"></i> Save Quiz
+                                </button>
+                                <button type="button" class="btn btn-outline-info btn-lg mr-2" onclick="previewQuiz()">
+                                    <i class="ti-eye"></i> Preview Quiz
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-lg"
+                                    onclick="window.location.href='quiz-management.html'">
+                                    Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <footer class="footer">
+                    <div class="d-sm-flex justify-content-center justify-content-sm-between">
+                        <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">Copyright © 2025
+                            EduFlipped. All rights reserved.</span>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script src="../vendors/js/vendor.bundle.base.js"></script>
+    <script src="../vendors/select2/select2.min.js"></script>
+    <script src="../js/off-canvas.js"></script>
+    <script src="../js/hoverable-collapse.js"></script>
+    <script src="../js/template.js"></script>
+    <script src="../js/settings.js"></script>
+    <script src="../js/todolist.js"></script>
+    <script>
+        // Initialize Select2
+        $(document).ready(function () {
+            $('.js-example-basic-single').select2();
+        });
+
+        let questionCounter = 2;
+
+        function addQuestion(type) {
+            questionCounter++;
+            const container = document.getElementById('questions-container');
+            const questionCard = document.createElement('div');
+            questionCard.className = 'question-card';
+            questionCard.setAttribute('data-question-id', questionCounter);
+
+            let typeLabel = type === 'multiple-choice' ? 'Multiple Choice' :
+                type === 'true-false' ? 'True/False' : 'Short Answer';
+            let typeBadge = type === 'multiple-choice' ? 'info' :
+                type === 'true-false' ? 'warning' : 'success';
+
+            let optionsHTML = '';
+            if (type === 'multiple-choice') {
+                optionsHTML = `
+          <div class="form-group">
+            <label>Options</label>
+            <div class="option-item correct">
+              <input type="radio" name="correct-${questionCounter}" checked>
+              <input type="text" class="form-control" placeholder="Enter option">
+              <button type="button" class="btn btn-sm btn-outline-danger" onclick="this.parentElement.remove()">
+                <i class="ti-close"></i>
+              </button>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-primary mt-2" onclick="addOption(this)">
+              <i class="ti-plus"></i> Add Option
+            </button>
+          </div>
+        `;
+            } else if (type === 'true-false') {
+                optionsHTML = `
+          <div class="form-group">
+            <label>Correct Answer</label>
+            <div class="form-check">
+              <label class="form-check-label">
+                <input type="radio" class="form-check-input" name="tf-${questionCounter}" value="true" checked>
+                True
+              </label>
+            </div>
+            <div class="form-check">
+              <label class="form-check-label">
+                <input type="radio" class="form-check-input" name="tf-${questionCounter}" value="false">
+                False
+              </label>
+            </div>
+          </div>
+        `;
+            } else {
+                optionsHTML = `
+          <div class="form-group">
+            <label>Sample Answer (for grading reference)</label>
+            <textarea class="form-control" rows="2" placeholder="Enter sample answer"></textarea>
+          </div>
+        `;
+            }
+
+            questionCard.innerHTML = `
+        <div class="question-header">
+          <h5 class="mb-0">
+            <span class="badge badge-primary">Question ${questionCounter}</span>
+            <span class="badge badge-${typeBadge} ml-2">${typeLabel}</span>
+          </h5>
+          <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeQuestion(this)">
+            <i class="ti-trash"></i> Remove
+          </button>
+        </div>
+        <div class="form-group">
+          <label>Question Text *</label>
+          <textarea class="form-control" rows="2" placeholder="Enter your question" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Points</label>
+          <input type="number" class="form-control" value="10" min="1">
+        </div>
+        ${optionsHTML}
+      `;
+
+            container.appendChild(questionCard);
+        }
+
+        function addOption(button) {
+            const optionsContainer = button.parentElement;
+            const questionCard = button.closest('.question-card');
+            const questionId = questionCard.getAttribute('data-question-id');
+
+            const newOption = document.createElement('div');
+            newOption.className = 'option-item';
+            newOption.innerHTML = `
+        <input type="radio" name="correct-${questionId}">
+        <input type="text" class="form-control" placeholder="Enter option">
+        <button type="button" class="btn btn-sm btn-outline-danger" onclick="this.parentElement.remove()">
+          <i class="ti-close"></i>
+        </button>
+      `;
+
+            optionsContainer.insertBefore(newOption, button);
+        }
+
+        function removeQuestion(button) {
+            if (confirm('Are you sure you want to remove this question?')) {
+                button.closest('.question-card').remove();
+            }
+        }
+
+        function previewQuiz() {
+            alert('Quiz preview functionality will open in a modal');
+        }
+
+        document.getElementById('quiz-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const quizData = {
+                title: document.getElementById('quiz-title').value,
+                description: document.getElementById('quiz-description').value,
+                course: document.getElementById('quiz-course').value,
+                timeLimit: document.getElementById('time-limit').value,
+                passingScore: document.getElementById('passing-score').value,
+                status: document.getElementById('quiz-status').value,
+                shuffleQuestions: document.getElementById('shuffle-questions').checked,
+                showAnswers: document.getElementById('show-answers').checked,
+                questions: []
+            };
+
+            // Save to localStorage
+            const quizzes = JSON.parse(localStorage.getItem('quizzes') || '[]');
+            quizData.id = Date.now();
+            quizData.createdAt = new Date().toISOString();
+            quizzes.push(quizData);
+            localStorage.setItem('quizzes', JSON.stringify(quizzes));
+
+            alert('Quiz saved successfully!');
+            window.location.href = 'quiz-management.html';
+        });
+
+        // Mark correct option on radio change
+        document.addEventListener('change', function (e) {
+            if (e.target.type === 'radio' && e.target.closest('.option-item')) {
+                const optionsContainer = e.target.closest('.form-group');
+                optionsContainer.querySelectorAll('.option-item').forEach(opt => {
+                    opt.classList.remove('correct');
+                });
+                e.target.closest('.option-item').classList.add('correct');
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Settings - EduSys</title>
+    <link rel="stylesheet" href="../vendors/feather/feather.css">
+    <link rel="stylesheet" href="../vendors/ti-icons/css/themify-icons.css">
+    <link rel="stylesheet" href="../vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="../css/vertical-layout-light/style.css">
+    <link rel="shortcut icon" href="../images/favicon.png" />
+</head>
+
+<body>
+    <div class="container-scroller">
+        <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+            <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+                <a class="navbar-brand brand-logo mr-5" href="../dashboard.html"><img src="../images/logo.svg"
+                        class="mr-2" alt="logo" /></a>
+                <a class="navbar-brand brand-logo-mini" href="../dashboard.html"><img src="../images/logo-mini.svg"
+                        alt="logo" /></a>
+            </div>
+            <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+                <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+                    <span class="icon-menu"></span>
+                </button>
+                <ul class="navbar-nav navbar-nav-right">
+                    <li class="nav-item nav-profile dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown">
+                            <img src="../images/faces/face28.jpg" alt="profile" />
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right navbar-dropdown"
+                            aria-labelledby="profileDropdown">
+                            <a class="dropdown-item" href="profile.html"><i class="ti-user text-primary"></i>
+                                Profile</a>
+                            <a class="dropdown-item" href="settings.html"><i class="ti-settings text-primary"></i>
+                                Settings</a>
+                            <a class="dropdown-item"><i class="ti-power-off text-primary"></i> Logout</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="container-fluid page-body-wrapper">
+            <nav class="sidebar sidebar-offcanvas" id="sidebar">
+                <ul class="nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../dashboard.html">
+                            <i class="icon-grid menu-icon"></i>
+                            <span class="menu-title">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#courses-menu" aria-expanded="false"
+                            aria-controls="courses-menu">
+                            <i class="icon-paper menu-icon"></i>
+                            <span class="menu-title">Courses</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse" id="courses-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="../courses/courses.html">All Courses</a>
+                                </li>
+                                <li class="nav-item"> <a class="nav-link" href="../courses/create-course.html">Create
+                                        Course</a></li>
+                                <li class="nav-item"> <a class="nav-link" href="../courses/upload-videos.html">Upload
+                                        Videos</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#quiz-menu" aria-expanded="false"
+                            aria-controls="quiz-menu">
+                            <i class="icon-help menu-icon"></i>
+                            <span class="menu-title">Quizzes</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse" id="quiz-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="../quizzes/quiz-management.html">Manage
+                                        Quizzes</a></li>
+                                <li class="nav-item"> <a class="nav-link" href="../quizzes/quiz-builder.html">Create
+                                        Quiz</a></li>
+                                <li class="nav-item"> <a class="nav-link"
+                                        href="../quizzes/checkpoint-manager.html">Checkpoints</a></li>
+                                <li class="nav-item"> <a class="nav-link" href="../quizzes/grade-submissions.html">Grade
+                                        Submissions</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#student-menu" aria-expanded="false"
+                            aria-controls="student-menu">
+                            <i class="icon-head menu-icon"></i>
+                            <span class="menu-title">Student View</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse" id="student-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="../student/student-courses.html">My
+                                        Courses</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#admin-menu" aria-expanded="false"
+                            aria-controls="admin-menu">
+                            <i class="icon-cog menu-icon"></i>
+                            <span class="menu-title">Admin</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse" id="admin-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="../admin/segmentation-rules.html">CGPA
+                                        Rules</a></li>
+                                <li class="nav-item"> <a class="nav-link" href="../admin/role-management.html">Role
+                                        Management</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#user-menu" aria-expanded="false"
+                            aria-controls="user-menu">
+                            <i class="icon-user menu-icon"></i>
+                            <span class="menu-title">Profile</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse show" id="user-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="profile.html">My Profile</a></li>
+                                <li class="nav-item"> <a class="nav-link active" href="settings.html">Settings</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="main-panel">
+                <div class="content-wrapper">
+                    <div class="row">
+                        <div class="col-md-12 grid-margin">
+                            <h3 class="font-weight-bold">Account Settings</h3>
+                            <h6 class="font-weight-normal mb-0">Manage your account preferences</h6>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="col-md-12 grid-margin stretch-card">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="card-title">Account Information</h4>
+                                    <form id="account-form">
+                                        <div class="form-group">
+                                            <label>Full Name *</label>
+                                            <input type="text" class="form-control" id="name" value="John Doe" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Email *</label>
+                                            <input type="email" class="form-control" id="email"
+                                                value="john.doe@example.com" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Phone</label>
+                                            <input type="tel" class="form-control" id="phone" value="+234 800 000 0000">
+                                        </div>
+                                        <button type="submit" class="btn btn-primary mr-2">Save Changes</button>
+                                        <button type="button" class="btn btn-light">Cancel</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 grid-margin">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="card-title">Change Password</h4>
+                                    <form id="password-form">
+                                        <div class="form-group">
+                                            <label>Current Password *</label>
+                                            <input type="password" class="form-control" id="current-password" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>New Password *</label>
+                                            <input type="password" class="form-control" id="new-password" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Confirm New Password *</label>
+                                            <input type="password" class="form-control" id="confirm-password" required>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary mr-2">Update Password</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="footer">
+                    <div class="d-sm-flex justify-content-center justify-content-sm-between">
+                        <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">Copyright © 2025
+                            EduFlipped. All rights reserved.</span>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script src="../vendors/js/vendor.bundle.base.js"></script>
+    <script src="../js/off-canvas.js"></script>
+    <script src="../js/hoverable-collapse.js"></script>
+    <script src="../js/template.js"></script>
+    <script src="../js/settings.js"></script>
+    <script src="../js/todolist.js"></script>
+    <script>
+        document.getElementById('account-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            currentUser.name = document.getElementById('name').value;
+            currentUser.email = document.getElementById('email').value;
+            currentUser.phone = document.getElementById('phone').value;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            alert('Account information updated successfully!');
+        });
+
+        document.getElementById('password-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            if (newPassword !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            alert('Password updated successfully!');
+            this.reset();
+        });
+    </script>
+</body>
+
+</html>

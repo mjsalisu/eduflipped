@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>My Profile - EduSys</title>
+    <link rel="stylesheet" href="../vendors/feather/feather.css">
+    <link rel="stylesheet" href="../vendors/ti-icons/css/themify-icons.css">
+    <link rel="stylesheet" href="../vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="../css/vertical-layout-light/style.css">
+    <link rel="shortcut icon" href="../images/favicon.png" />
+</head>
+
+<body>
+    <div class="container-scroller">
+        <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+            <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+                <a class="navbar-brand brand-logo mr-5" href="../dashboard.html"><img src="../images/logo.svg"
+                        class="mr-2" alt="logo" /></a>
+                <a class="navbar-brand brand-logo-mini" href="../dashboard.html"><img src="../images/logo-mini.svg"
+                        alt="logo" /></a>
+            </div>
+            <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+                <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+                    <span class="icon-menu"></span>
+                </button>
+                <ul class="navbar-nav navbar-nav-right">
+                    <li class="nav-item nav-profile dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown">
+                            <img src="../images/faces/face28.jpg" alt="profile" />
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right navbar-dropdown"
+                            aria-labelledby="profileDropdown">
+                            <a class="dropdown-item" href="profile.html"><i class="ti-user text-primary"></i>
+                                Profile</a>
+                            <a class="dropdown-item" href="settings.html"><i class="ti-settings text-primary"></i>
+                                Settings</a>
+                            <a class="dropdown-item"><i class="ti-power-off text-primary"></i> Logout</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="container-fluid page-body-wrapper">
+            <nav class="sidebar sidebar-offcanvas" id="sidebar">
+                <ul class="nav">
+                    <li class="nav-item"><a class="nav-link" href="../dashboard.html"><i
+                                class="icon-grid menu-icon"></i><span class="menu-title">Dashboard</span></a></li>
+                    <li class="nav-item"><a class="nav-link" data-toggle="collapse" href="#courses-menu"><i
+                                class="icon-paper menu-icon"></i><span class="menu-title">Courses</span><i
+                                class="menu-arrow"></i></a>
+                        <div class="collapse" id="courses-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"><a class="nav-link" href="../courses/courses.html">All Courses</a>
+                                </li>
+                                <li class="nav-item"><a class="nav-link" href="../courses/create-course.html">Create
+                                        Course</a></li>
+                                <li class="nav-item"><a class="nav-link" href="../courses/upload-videos.html">Upload
+                                        Videos</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" data-toggle="collapse" href="#quiz-menu"><i
+                                class="icon-help menu-icon"></i><span class="menu-title">Quizzes</span><i
+                                class="menu-arrow"></i></a>
+                        <div class="collapse" id="quiz-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"><a class="nav-link" href="../quizzes/quiz-management.html">Manage
+                                        Quizzes</a></li>
+                                <li class="nav-item"><a class="nav-link" href="../quizzes/quiz-builder.html">Create
+                                        Quiz</a></li>
+                                <li class="nav-item"><a class="nav-link"
+                                        href="../quizzes/checkpoint-manager.html">Checkpoints</a></li>
+                                <li class="nav-item"><a class="nav-link" href="../quizzes/grade-submissions.html">Grade
+                                        Submissions</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" data-toggle="collapse" href="#student-menu"><i
+                                class="icon-head menu-icon"></i><span class="menu-title">Student View</span><i
+                                class="menu-arrow"></i></a>
+                        <div class="collapse" id="student-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"><a class="nav-link" href="../student/student-courses.html">My
+                                        Courses</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="../admin/segmentation-rules.html"><i
+                                class="icon-cog menu-icon"></i><span class="menu-title">CGPA Rules</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="../admin/role-management.html"><i
+                                class="icon-shield menu-icon"></i><span class="menu-title">Role Management</span></a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="main-panel">
+                <div class="content-wrapper">
+                    <div class="row">
+                        <div class="col-md-12 grid-margin">
+                            <div class="row">
+                                <div class="col-12 col-xl-8 mb-4 mb-xl-0">
+                                    <h3 class="font-weight-bold">My Profile</h3>
+                                    <h6 class="font-weight-normal mb-0">View and manage your profile information</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- Profile Information -->
+                        <div class="col-md-8 grid-margin stretch-card">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-4">
+                                        <img src="../images/faces/face28.jpg" alt="profile" class="rounded-circle"
+                                            style="width: 100px; height: 100px;">
+                                        <div class="ml-4">
+                                            <h4 class="mb-1" id="user-name">John Doe</h4>
+                                            <p class="text-muted mb-2" id="user-email">john.doe@example.com</p>
+                                            <span class="badge badge-primary" id="user-role-badge">Student</span>
+                                        </div>
+                                    </div>
+                                    <hr>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="text-muted">Student ID</label>
+                                                <p id="student-id">STU001</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="text-muted">Phone</label>
+                                                <p id="user-phone">+234 800 000 0000</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="text-muted">Joined Date</label>
+                                                <p id="joined-date">January 15, 2025</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="text-muted">Status</label>
+                                                <p><span class="badge badge-success">Active</span></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="role-upgrade-section" class="mt-4" style="display: none;">
+                                        <div class="alert alert-warning">
+                                            <i class="ti-info-alt"></i> <strong>Want to become an instructor?</strong>
+                                            Request an upgrade to start creating courses and quizzes.
+                                        </div>
+                                        <button class="btn btn-primary" onclick="requestRoleUpgrade()">
+                                            <i class="ti-arrow-up"></i> Request Instructor Role
+                                        </button>
+                                    </div>
+                                    <div id="pending-request-section" class="mt-4" style="display: none;">
+                                        <div class="alert alert-info">
+                                            <i class="ti-time"></i> <strong>Upgrade Request Pending</strong> - Your
+                                            request to become an instructor is under review by the admin.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Statistics & Activity -->
+                        <div class="col-md-4 grid-margin">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="card-title">Activity Statistics</h4>
+                                    <div class="mt-3">
+                                        <div class="d-flex justify-content-between mb-3">
+                                            <span class="text-muted">Courses Enrolled</span>
+                                            <strong id="courses-enrolled">5</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-3">
+                                            <span class="text-muted">Quizzes Taken</span>
+                                            <strong id="quizzes-taken">12</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-3">
+                                            <span class="text-muted">Average Score</span>
+                                            <strong id="avg-score">85%</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <span class="text-muted">Videos Watched</span>
+                                            <strong id="videos-watched">34</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card mt-3">
+                                <div class="card-body">
+                                    <h4 class="card-title">Quick Actions</h4>
+                                    <div class="mt-3">
+                                        <a href="settings.html" class="btn btn-outline-primary btn-block mb-2">
+                                            <i class="ti-settings"></i> Account Settings
+                                        </a>
+                                        <a href="../student/student-courses.html"
+                                            class="btn btn-outline-info btn-block mb-2">
+                                            <i class="ti-book"></i> My Courses
+                                        </a>
+                                        <button class="btn btn-outline-secondary btn-block">
+                                            <i class="ti-download"></i> Download Certificate
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="footer">
+                    <div class="d-sm-flex justify-content-center justify-content-sm-between">
+                        <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">Copyright © 2025
+                            EduFlipped. All rights reserved.</span>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script src="../vendors/js/vendor.bundle.base.js"></script>
+    <script src="../js/off-canvas.js"></script>
+    <script src="../js/hoverable-collapse.js"></script>
+    <script src="../js/template.js"></script>
+    <script src="../js/settings.js"></script>
+    <script src="../js/todolist.js"></script>
+    <script>
+        // Load user profile
+        const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{"id": 1, "name": "John Doe", "email": "john.doe@example.com", "role": "student", "studentId": "STU001", "phone": "+234 800 000 0000", "joinedDate": "2025-01-15"}');
+
+        document.getElementById('user-name').textContent = currentUser.name;
+        document.getElementById('user-email').textContent = currentUser.email;
+        document.getElementById('user-role-badge').textContent = currentUser.role.charAt(0).toUpperCase() + currentUser.role.slice(1);
+        document.getElementById('student-id').textContent = currentUser.studentId || 'N/A';
+        document.getElementById('user-phone').textContent = currentUser.phone || 'Not set';
+        document.getElementById('joined-date').textContent = new Date(currentUser.joinedDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+        // Check if user can request role upgrade
+        const roleRequests = JSON.parse(localStorage.getItem('roleRequests') || '[]');
+        const hasPendingRequest = roleRequests.some(r => r.userId === currentUser.id && r.status === 'pending');
+
+        if (currentUser.role === 'student') {
+            if (hasPendingRequest) {
+                document.getElementById('pending-request-section').style.display = 'block';
+            } else {
+                document.getElementById('role-upgrade-section').style.display = 'block';
+            }
+        }
+
+        function requestRoleUpgrade() {
+            const reason = prompt('Please provide a reason for requesting instructor role:');
+            if (!reason) return;
+
+            const request = {
+                id: Date.now(),
+                userId: currentUser.id,
+                userName: currentUser.name,
+                userEmail: currentUser.email,
+                currentRole: currentUser.role,
+                requestedRole: 'instructor',
+                reason: reason,
+                requestDate: new Date().toISOString(),
+                status: 'pending'
+            };
+
+            const requests = JSON.parse(localStorage.getItem('roleRequests') || '[]');
+            requests.push(request);
+            localStorage.setItem('roleRequests', JSON.stringify(requests));
+
+            alert('Role upgrade request submitted successfully! The admin will review your request.');
+            document.getElementById('role-upgrade-section').style.display = 'none';
+            document.getElementById('pending-request-section').style.display = 'block';
+        }
+    </script>
+</body>
+
+</html>

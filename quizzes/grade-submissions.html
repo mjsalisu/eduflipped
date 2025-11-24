@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Grade Submissions - EduSys</title>
+    <link rel="stylesheet" href="../vendors/feather/feather.css">
+    <link rel="stylesheet" href="../vendors/ti-icons/css/themify-icons.css">
+    <link rel="stylesheet" href="../vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="../vendors/select2/select2.min.css">
+    <link rel="stylesheet" href="../vendors/select2-bootstrap-theme/select2-bootstrap.min.css">
+    <link rel="stylesheet" href="../css/vertical-layout-light/style.css">
+    <link rel="shortcut icon" href="../images/favicon.png" />
+    <style>
+        .submission-card {
+            border-left: 4px solid #b66dff;
+            margin-bottom: 15px;
+        }
+
+        .submission-card.graded {
+            border-left-color: #28a745;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-scroller">
+        <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+            <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+                <a class="navbar-brand brand-logo mr-5" href="../dashboard.html"><img src="../images/logo.svg"
+                        class="mr-2" alt="logo" /></a>
+                <a class="navbar-brand brand-logo-mini" href="../dashboard.html"><img src="../images/logo-mini.svg"
+                        alt="logo" /></a>
+            </div>
+            <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+                <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+                    <span class="icon-menu"></span>
+                </button>
+                <ul class="navbar-nav navbar-nav-right">
+                    <li class="nav-item nav-profile dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown">
+                            <img src="../images/faces/face28.jpg" alt="profile" />
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right navbar-dropdown"
+                            aria-labelledby="profileDropdown">
+                            <a class="dropdown-item" href="../user/profile.html"><i class="ti-user text-primary"></i>
+                                Profile</a>
+                            <a class="dropdown-item" href="../user/settings.html"><i
+                                    class="ti-settings text-primary"></i> Settings</a>
+                            <a class="dropdown-item"><i class="ti-power-off text-primary"></i> Logout</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="container-fluid page-body-wrapper">
+            <nav class="sidebar sidebar-offcanvas" id="sidebar">
+                <ul class="nav">
+                    <li class="nav-item"><a class="nav-link" href="../dashboard.html"><i
+                                class="icon-grid menu-icon"></i><span class="menu-title">Dashboard</span></a></li>
+                    <li class="nav-item"><a class="nav-link" data-toggle="collapse" href="#quiz-menu"><i
+                                class="icon-help menu-icon"></i><span class="menu-title">Quizzes</span><i
+                                class="menu-arrow"></i></a>
+                        <div class="collapse show" id="quiz-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"><a class="nav-link" href="quiz-management.html">Manage Quizzes</a>
+                                </li>
+                                <li class="nav-item"><a class="nav-link" href="quiz-builder.html">Create Quiz</a></li>
+                                <li class="nav-item"><a class="nav-link active" href="grade-submissions.html">Grade
+                                        Submissions</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="main-panel">
+                <div class="content-wrapper">
+                    <div class="row">
+                        <div class="col-md-12 grid-margin">
+                            <h3 class="font-weight-bold">Grade Submissions</h3>
+                            <h6 class="font-weight-normal mb-0">Review and grade student short answer submissions</h6>
+                        </div>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="row">
+                        <div class="col-md-12 grid-margin stretch-card">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="card-title">Filters</h4>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Course</label>
+                                                <select class="js-example-basic-single w-100" id="filter-course">
+                                                    <option value="">All Courses</option>
+                                                    <option value="1">CSC101 - Introduction to Computer Science</option>
+                                                    <option value="2">CSC201 - Data Structures and Algorithms</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Quiz</label>
+                                                <select class="form-control" id="filter-quiz">
+                                                    <option value="">All Quizzes</option>
+                                                    <option value="1">Quiz 1: Variables and Data Types</option>
+                                                    <option value="2">Quiz 2: Control Structures</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Status</label>
+                                                <select class="form-control" id="filter-status">
+                                                    <option value="">All</option>
+                                                    <option value="pending">Pending</option>
+                                                    <option value="graded">Graded</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary" onclick="applyFilters()"><i class="ti-filter"></i>
+                                        Apply Filters</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Statistics -->
+                    <div class="row">
+                        <div class="col-md-3 grid-margin stretch-card">
+                            <div class="card">
+                                <div class="card-body">
+                                    <p class="card-title">Pending Submissions</p>
+                                    <h3 class="mb-0" id="pending-count">5</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 grid-margin stretch-card">
+                            <div class="card">
+                                <div class="card-body">
+                                    <p class="card-title">Graded Today</p>
+                                    <h3 class="mb-0" id="graded-today">12</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 grid-margin stretch-card">
+                            <div class="card">
+                                <div class="card-body">
+                                    <p class="card-title">Total Submissions</p>
+                                    <h3 class="mb-0" id="total-submissions">47</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 grid-margin stretch-card">
+                            <div class="card">
+                                <div class="card-body">
+                                    <p class="card-title">Average Score</p>
+                                    <h3 class="mb-0">78%</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submissions List -->
+                    <div class="row">
+                        <div class="col-md-12 grid-margin stretch-card">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="card-title">Submissions</h4>
+                                    <div id="submissions-container">
+                                        <!-- Sample Submission -->
+                                        <div class="submission-card card">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                                    <div>
+                                                        <h5 class="mb-1">John Doe</h5>
+                                                        <p class="text-muted mb-0"><small>Quiz: Variables and Data Types
+                                                                | Question 3</small></p>
+                                                    </div>
+                                                    <span class="badge badge-warning">Pending</span>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="text-muted"><strong>Question:</strong></label>
+                                                    <p>Explain the difference between let, const, and var in JavaScript.
+                                                    </p>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="text-muted"><strong>Student Answer:</strong></label>
+                                                    <p class="bg-light p-3 rounded">Let is block-scoped and can be
+                                                        reassigned. Const is also block-scoped but cannot be reassigned.
+                                                        Var is function-scoped and can be reassigned.</p>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label>Points (Max: 10)</label>
+                                                            <input type="number" class="form-control" min="0" max="10"
+                                                                value="0">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label>Submitted</label>
+                                                            <p class="text-muted">2 hours ago</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label>Feedback (Optional)</label>
+                                                    <textarea class="form-control" rows="2"
+                                                        placeholder="Add feedback for the student..."></textarea>
+                                                </div>
+                                                <button class="btn btn-success" onclick="gradeSubmission(1)">
+                                                    <i class="ti-check"></i> Submit Grade
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="footer">
+                    <div class="d-sm-flex justify-content-center justify-content-sm-between">
+                        <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">Copyright © 2025
+                            EduFlipped. All rights reserved.</span>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script src="../vendors/js/vendor.bundle.base.js"></script>
+    <script src="../vendors/select2/select2.min.js"></script>
+    <script src="../js/off-canvas.js"></script>
+    <script src="../js/hoverable-collapse.js"></script>
+    <script src="../js/template.js"></script>
+    <script src="../js/settings.js"></script>
+    <script src="../js/todolist.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('.js-example-basic-single').select2();
+        });
+
+        function gradeSubmission(submissionId) {
+            const points = event.target.closest('.card-body').querySelector('input[type="number"]').value;
+            const feedback = event.target.closest('.card-body').querySelector('textarea').value;
+
+            if (!points || points < 0) {
+                alert('Please enter valid points!');
+                return;
+            }
+
+            // Save grade to localStorage
+            const submissions = JSON.parse(localStorage.getItem('quizSubmissions') || '[]');
+            const submission = submissions.find(s => s.id === submissionId) || {
+                id: submissionId,
+                studentId: 1,
+                quizId: 1,
+                questionId: 3,
+                answer: 'Student answer...',
+                submittedAt: new Date().toISOString()
+            };
+
+            submission.grade = parseInt(points);
+            submission.feedback = feedback;
+            submission.gradedAt = new Date().toISOString();
+            submission.gradedBy = 'Instructor';
+
+            const index = submissions.findIndex(s => s.id === submissionId);
+            if (index >= 0) {
+                submissions[index] = submission;
+            } else {
+                submissions.push(submission);
+            }
+
+            localStorage.setItem('quizSubmissions', JSON.stringify(submissions));
+
+            alert('Grade submitted successfully!');
+            location.reload();
+        }
+
+        function applyFilters() {
+            alert('Filters applied! (This would filter the submissions list)');
+        }
+    </script>
+</body>
+
+</html>

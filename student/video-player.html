@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Video Player - EduSys</title>
+    <link rel="stylesheet" href="../vendors/feather/feather.css">
+    <link rel="stylesheet" href="../vendors/ti-icons/css/themify-icons.css">
+    <link rel="stylesheet" href="../vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="../css/vertical-layout-light/style.css">
+    <link rel="shortcut icon" href="../images/favicon.png" />
+    <style>
+        .video-container {
+            position: relative;
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .video-player {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+        }
+
+        .video-controls {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px;
+            color: white;
+        }
+
+        .quiz-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        .quiz-overlay.active {
+            display: flex;
+        }
+
+        .quiz-content {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .checkpoint-popup {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            display: none;
+            z-index: 99;
+        }
+
+        .checkpoint-popup.active {
+            display: block;
+        }
+
+        .time-limit-badge {
+            background: #ff6b6b;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .segment-marker {
+            height: 4px;
+            background: #ffc107;
+            position: absolute;
+            top: 0;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-scroller">
+        <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+            <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+                <a class="navbar-brand brand-logo mr-5" href="../dashboard.html"><img src="../images/logo.svg"
+                        class="mr-2" alt="logo" /></a>
+                <a class="navbar-brand brand-logo-mini" href="../dashboard.html"><img src="../images/logo-mini.svg"
+                        alt="logo" /></a>
+            </div>
+            <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+                <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+                    <span class="icon-menu"></span>
+                </button>
+                <ul class="navbar-nav navbar-nav-right">
+                    <li class="nav-item nav-profile dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown">
+                            <img src="../images/faces/face28.jpg" alt="profile" />
+                            <span class="nav-profile-name">Sarah Johnson</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right navbar-dropdown"
+                            aria-labelledby="profileDropdown">
+                            <a class="dropdown-item"><i class="ti-settings text-primary"></i> Settings</a>
+                            <a class="dropdown-item"><i class="ti-power-off text-primary"></i> Logout</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="container-fluid page-body-wrapper">
+            <nav class="sidebar sidebar-offcanvas" id="sidebar">
+                <ul class="nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../dashboard.html">
+                            <i class="icon-grid menu-icon"></i>
+                            <span class="menu-title">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="student-courses.html">
+                            <i class="icon-book menu-icon"></i>
+                            <span class="menu-title">My Courses</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="icon-trophy menu-icon"></i>
+                            <span class="menu-title">My Progress</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="main-panel">
+                <div class="content-wrapper">
+                    <div class="row">
+                        <div class="col-md-12 grid-margin">
+                            <div class="row">
+                                <div class="col-12 col-xl-8 mb-4 mb-xl-0">
+                                    <h3 class="font-weight-bold">Module 1: Introduction to Programming</h3>
+                                    <h6 class="font-weight-normal mb-0">Introduction to Computer Science</h6>
+                                </div>
+                                <div class="col-12 col-xl-4">
+                                    <div class="justify-content-end d-flex">
+                                        <a href="student-courses.html" class="btn btn-outline-secondary btn-icon-text">
+                                            <i class="ti-arrow-left btn-icon-prepend"></i>
+                                            Back to Courses
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-9 grid-margin stretch-card">
+                            <div class="card">
+                                <div class="card-body p-0">
+                                    <!-- Video Player -->
+                                    <div class="video-container">
+                                        <!-- CGPA-based segment marker -->
+                                        <div class="segment-marker" style="width: 100%; left: 0;"
+                                            title="Full access with CGPA 4.2"></div>
+
+                                        <div class="video-player" id="video-player">
+                                            <i class="icon-control-play"></i>
+                                        </div>
+
+                                        <div class="video-controls">
+                                            <div class="d-flex align-items-center justify-content-between">
+                                                <div class="d-flex align-items-center">
+                                                    <button class="btn btn-sm btn-link text-white" id="play-btn">
+                                                        <i class="icon-control-play" style="font-size: 20px;"></i>
+                                                    </button>
+                                                    <span class="ml-3" id="time-display">00:00 / 45:00</span>
+                                                </div>
+                                                <div>
+                                                    <span class="badge badge-success mr-2">Full Access (CGPA 4.2)</span>
+                                                    <button class="btn btn-sm btn-link text-white">
+                                                        <i class="icon-size-fullscreen" style="font-size: 20px;"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="mt-2">
+                                                <input type="range" class="form-control-range" id="progress-bar" min="0"
+                                                    max="2700" value="0" style="width: 100%;">
+                                            </div>
+                                        </div>
+
+                                        <!-- Quiz Overlay -->
+                                        <div class="quiz-overlay" id="quiz-overlay">
+                                            <div class="quiz-content">
+                                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                                    <h4 class="mb-0">Quick Quiz</h4>
+                                                    <span class="time-limit-badge" id="quiz-timer">10:00</span>
+                                                </div>
+                                                <div id="quiz-questions">
+                                                    <div class="mb-4">
+                                                        <h5 class="mb-3">Question 1 of 3</h5>
+                                                        <p class="mb-3">What is a variable in programming?</p>
+                                                        <div class="form-check mb-2">
+                                                            <label class="form-check-label">
+                                                                <input type="radio" class="form-check-input" name="q1"
+                                                                    value="a">
+                                                                A container for storing data values
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check mb-2">
+                                                            <label class="form-check-label">
+                                                                <input type="radio" class="form-check-input" name="q1"
+                                                                    value="b">
+                                                                A type of loop
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check mb-2">
+                                                            <label class="form-check-label">
+                                                                <input type="radio" class="form-check-input" name="q1"
+                                                                    value="c">
+                                                                A function
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="d-flex justify-content-between">
+                                                    <button class="btn btn-outline-secondary" onclick="skipQuiz()">Skip
+                                                        Quiz</button>
+                                                    <button class="btn btn-primary" onclick="submitQuiz()">Submit
+                                                        Answer</button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Checkpoint Popup -->
+                                        <div class="checkpoint-popup" id="checkpoint-popup">
+                                            <div class="d-flex align-items-start mb-3">
+                                                <i class="icon-bulb text-warning mr-3" style="font-size: 32px;"></i>
+                                                <div>
+                                                    <h5 class="mb-2">Reflection Checkpoint</h5>
+                                                    <p class="text-muted mb-0">Take a moment to reflect on what you've
+                                                        learned</p>
+                                                </div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <p id="checkpoint-question">What are the key concepts you've learned so
+                                                    far? Take a moment to reflect.</p>
+                                            </div>
+                                            <textarea class="form-control mb-3" rows="4"
+                                                placeholder="Type your thoughts here..."
+                                                id="checkpoint-response"></textarea>
+                                            <div class="d-flex justify-content-end">
+                                                <button class="btn btn-outline-secondary mr-2"
+                                                    onclick="skipCheckpoint()">Skip</button>
+                                                <button class="btn btn-primary"
+                                                    onclick="submitCheckpoint()">Continue</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Video Description -->
+                                    <div class="p-4">
+                                        <h5>About this video</h5>
+                                        <p class="text-muted">This module introduces the fundamental concepts of
+                                            programming, including variables, data types, and basic syntax. You'll learn
+                                            how to write your first program and understand the building blocks of code.
+                                        </p>
+
+                                        <div class="mt-4">
+                                            <h6>Learning Objectives:</h6>
+                                            <ul class="text-muted">
+                                                <li>Understand what programming is and why it's important</li>
+                                                <li>Learn about variables and data types</li>
+                                                <li>Write your first "Hello World" program</li>
+                                                <li>Understand basic programming syntax</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 grid-margin">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="card-title">Your Progress</h4>
+                                    <div class="mt-3">
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span class="text-muted">Video Progress</span>
+                                            <strong>0%</strong>
+                                        </div>
+                                        <div class="progress mb-3">
+                                            <div class="progress-bar bg-gradient-primary" role="progressbar"
+                                                style="width: 0%" id="video-progress">
+                                            </div>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span class="text-muted">Quizzes Completed</span>
+                                            <strong>0/2</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <span class="text-muted">Checkpoints</span>
+                                            <strong>0/3</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <h4 class="card-title">Course Modules</h4>
+                                    <div class="list-group mt-3">
+                                        <a href="#" class="list-group-item list-group-item-action active">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div>
+                                                    <i class="icon-film text-primary mr-2"></i>
+                                                    <small>Module 1</small>
+                                                </div>
+                                                <i class="ti-check text-success"></i>
+                                            </div>
+                                            <p class="mb-0 mt-1"><small>Introduction</small></p>
+                                        </a>
+                                        <a href="#" class="list-group-item list-group-item-action">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div>
+                                                    <i class="icon-film text-muted mr-2"></i>
+                                                    <small>Module 2</small>
+                                                </div>
+                                                <i class="ti-lock text-muted"></i>
+                                            </div>
+                                            <p class="mb-0 mt-1"><small>Variables & Data Types</small></p>
+                                        </a>
+                                        <a href="#" class="list-group-item list-group-item-action">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div>
+                                                    <i class="icon-film text-muted mr-2"></i>
+                                                    <small>Module 3</small>
+                                                </div>
+                                                <i class="ti-lock text-muted"></i>
+                                            </div>
+                                            <p class="mb-0 mt-1"><small>Control Structures</small></p>
+                                        </a>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="footer">
+                    <div class="d-sm-flex justify-content-center justify-content-sm-between">
+                        <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">Copyright © 2025
+                            EduFlipped. All rights reserved.</span>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script src="../vendors/js/vendor.bundle.base.js"></script>
+    <script src="../js/off-canvas.js"></script>
+    <script src="../js/hoverable-collapse.js"></script>
+    <script src="../js/template.js"></script>
+    <script src="../js/settings.js"></script>
+    <script src="../js/todolist.js"></script>
+    <script>
+        // Video player simulation
+        const studentCGPA = 4.2;
+        const videoLength = 2700; // 45 minutes in seconds
+        let currentTime = 0;
+        let isPlaying = false;
+        let videoInterval;
+
+        // CGPA-based access control
+        const cgpaRules = [
+            { min: 4.5, max: 5.0, duration: 60 }, // Full access
+            { min: 3.5, max: 4.49, duration: 30 }, // 30 minutes
+            { min: 0, max: 3.49, duration: 15 }    // 15 minutes
+        ];
+
+        function getMaxDuration(cgpa) {
+            for (let rule of cgpaRules) {
+                if (cgpa >= rule.min && cgpa <= rule.max) {
+                    return rule.duration * 60; // Convert to seconds
+                }
+            }
+            return 15 * 60; // Default minimum
+        }
+
+        const maxAllowedTime = getMaxDuration(studentCGPA);
+
+        // Checkpoints at specific times (in seconds)
+        const checkpoints = [
+            { time: 330, type: 'reflection', message: 'What are the key concepts you\'ve learned so far?' },
+            { time: 735, type: 'quiz', message: 'Quick check on variables' },
+            { time: 1200, type: 'note', message: '⚠️ Important: Practice these concepts!' }
+        ];
+
+        document.getElementById('play-btn').addEventListener('click', function () {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                this.innerHTML = '<i class="icon-control-pause" style="font-size: 20px;"></i>';
+                playVideo();
+            } else {
+                this.innerHTML = '<i class="icon-control-play" style="font-size: 20px;"></i>';
+                pauseVideo();
+            }
+        });
+
+        function playVideo() {
+            videoInterval = setInterval(function () {
+                currentTime++;
+                updateProgress();
+                checkForCheckpoints();
+
+                // Check CGPA-based time limit
+                if (currentTime >= maxAllowedTime && maxAllowedTime < videoLength) {
+                    pauseVideo();
+                    alert('You have reached your viewing limit based on your CGPA. Improve your CGPA to unlock more content!');
+                }
+            }, 1000);
+        }
+
+        function pauseVideo() {
+            clearInterval(videoInterval);
+            isPlaying = false;
+        }
+
+        function updateProgress() {
+            const progressBar = document.getElementById('progress-bar');
+            progressBar.value = currentTime;
+
+            const minutes = Math.floor(currentTime / 60);
+            const seconds = currentTime % 60;
+            const totalMinutes = Math.floor(videoLength / 60);
+            document.getElementById('time-display').textContent =
+                `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')} / ${totalMinutes}:00`;
+
+            const progress = (currentTime / videoLength) * 100;
+            document.getElementById('video-progress').style.width = progress + '%';
+        }
+
+        function checkForCheckpoints() {
+            checkpoints.forEach(checkpoint => {
+                if (currentTime === checkpoint.time) {
+                    pauseVideo();
+                    if (checkpoint.type === 'quiz') {
+                        showQuiz();
+                    } else {
+                        showCheckpoint(checkpoint.message);
+                    }
+                }
+            });
+        }
+
+        function showQuiz() {
+            document.getElementById('quiz-overlay').classList.add('active');
+        }
+
+        function submitQuiz() {
+            document.getElementById('quiz-overlay').classList.remove('active');
+            alert('Quiz submitted! Score: 100%');
+            if (isPlaying) playVideo();
+        }
+
+        function skipQuiz() {
+            document.getElementById('quiz-overlay').classList.remove('active');
+            if (isPlaying) playVideo();
+        }
+
+        function showCheckpoint(message) {
+            document.getElementById('checkpoint-question').textContent = message;
+            document.getElementById('checkpoint-popup').classList.add('active');
+        }
+
+        function submitCheckpoint() {
+            document.getElementById('checkpoint-popup').classList.remove('active');
+            document.getElementById('checkpoint-response').value = '';
+            if (isPlaying) playVideo();
+        }
+
+        function skipCheckpoint() {
+            document.getElementById('checkpoint-popup').classList.remove('active');
+            document.getElementById('checkpoint-response').value = '';
+            if (isPlaying) playVideo();
+        }
+
+        // Progress bar seek
+        document.getElementById('progress-bar').addEventListener('input', function () {
+            currentTime = parseInt(this.value);
+            updateProgress();
+        });
+    </script>
+</body>
+
+</html>

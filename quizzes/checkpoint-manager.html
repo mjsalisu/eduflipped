@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Checkpoint Manager - EduSys</title>
+    <link rel="stylesheet" href="../vendors/feather/feather.css">
+    <link rel="stylesheet" href="../vendors/ti-icons/css/themify-icons.css">
+    <link rel="stylesheet" href="../vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="../css/vertical-layout-light/style.css">
+    <link rel="shortcut icon" href="../images/favicon.png" />
+    <style>
+        .checkpoint-card {
+            background: #fff;
+            border-left: 4px solid #b66dff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .time-marker {
+            background: #e3f2fd;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-scroller">
+        <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+            <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+                <a class="navbar-brand brand-logo mr-5" href="../dashboard.html"><img src="../images/logo.svg"
+                        class="mr-2" alt="logo" /></a>
+                <a class="navbar-brand brand-logo-mini" href="../dashboard.html"><img src="../images/logo-mini.svg"
+                        alt="logo" /></a>
+            </div>
+            <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+                <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+                    <span class="icon-menu"></span>
+                </button>
+                <ul class="navbar-nav navbar-nav-right">
+                    <li class="nav-item nav-profile dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown">
+                            <img src="../images/faces/face28.jpg" alt="profile" />
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right navbar-dropdown"
+                            aria-labelledby="profileDropdown">
+                            <a class="dropdown-item"><i class="ti-settings text-primary"></i> Settings</a>
+                            <a class="dropdown-item"><i class="ti-power-off text-primary"></i> Logout</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="container-fluid page-body-wrapper">
+            <nav class="sidebar sidebar-offcanvas" id="sidebar">
+                <ul class="nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../dashboard.html">
+                            <i class="icon-grid menu-icon"></i>
+                            <span class="menu-title">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#courses-menu" aria-expanded="false"
+                            aria-controls="courses-menu">
+                            <i class="icon-paper menu-icon"></i>
+                            <span class="menu-title">Courses</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse" id="courses-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="../courses/courses.html">All Courses</a>
+                                </li>
+                                <li class="nav-item"> <a class="nav-link" href="../courses/course-upload.html">Upload
+                                        Course</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#quiz-menu" aria-expanded="true"
+                            aria-controls="quiz-menu">
+                            <i class="icon-help menu-icon"></i>
+                            <span class="menu-title">Quizzes</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse show" id="quiz-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="quiz-management.html">Manage Quizzes</a>
+                                </li>
+                                <li class="nav-item"> <a class="nav-link" href="quiz-builder.html">Create Quiz</a></li>
+                                <li class="nav-item"> <a class="nav-link active"
+                                        href="checkpoint-manager.html">Checkpoints</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#student-menu" aria-expanded="false"
+                            aria-controls="student-menu">
+                            <i class="icon-head menu-icon"></i>
+                            <span class="menu-title">Student View</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse" id="student-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="../student/student-courses.html">My
+                                        Courses</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../admin/segmentation-rules.html">
+                            <i class="icon-cog menu-icon"></i>
+                            <span class="menu-title">CGPA Rules</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="main-panel">
+                <div class="content-wrapper">
+                    <div class="row">
+                        <div class="col-md-12 grid-margin">
+                            <div class="row">
+                                <div class="col-12 col-xl-8 mb-4 mb-xl-0">
+                                    <h3 class="font-weight-bold">Checkpoint & Reflection Manager</h3>
+                                    <h6 class="font-weight-normal mb-0">Create pop-up checkpoints and reflection
+                                        questions for videos</h6>
+                                </div>
+                                <div class="col-12 col-xl-4">
+                                    <div class="justify-content-end d-flex">
+                                        <button class="btn btn-primary btn-icon-text" onclick="addCheckpoint()">
+                                            <i class="ti-plus btn-icon-prepend"></i>
+                                            Add Checkpoint
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-8 grid-margin stretch-card">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="card-title">Video Checkpoints</h4>
+                                    <p class="card-description">Add interactive checkpoints that appear during video
+                                        playback</p>
+
+                                    <div class="form-group">
+                                        <label>Select Course</label>
+                                        <select class="form-control" id="checkpoint-course">
+                                            <option value="">Select Course</option>
+                                            <option value="1">Introduction to Computer Science</option>
+                                            <option value="2">Data Structures and Algorithms</option>
+                                            <option value="3">Web Development Fundamentals</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Select Video</label>
+                                        <select class="form-control" id="checkpoint-video">
+                                            <option value="">Select Video</option>
+                                            <option value="1">Module 1: Introduction to Programming</option>
+                                            <option value="2">Module 2: Variables and Data Types</option>
+                                            <option value="3">Module 3: Control Structures</option>
+                                        </select>
+                                    </div>
+
+                                    <div id="checkpoints-container" class="mt-4">
+                                        <!-- Checkpoint 1 -->
+                                        <div class="checkpoint-card">
+                                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                                <div>
+                                                    <h5 class="mb-2">Checkpoint 1</h5>
+                                                    <span class="time-marker"><i class="ti-time"></i> 05:30</span>
+                                                </div>
+                                                <button class="btn btn-sm btn-outline-danger"
+                                                    onclick="this.parentElement.parentElement.parentElement.remove()">
+                                                    <i class="ti-trash"></i>
+                                                </button>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Trigger Time (mm:ss)</label>
+                                                <input type="text" class="form-control" value="05:30"
+                                                    placeholder="e.g., 05:30">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Checkpoint Type</label>
+                                                <select class="form-control">
+                                                    <option value="reflection">Reflection Question</option>
+                                                    <option value="quiz">Quick Quiz</option>
+                                                    <option value="note">Important Note</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Question/Message</label>
+                                                <textarea class="form-control"
+                                                    rows="3">What are the key concepts you've learned so far? Take a moment to reflect.</textarea>
+                                            </div>
+                                            <div class="form-check">
+                                                <label class="form-check-label">
+                                                    <input type="checkbox" class="form-check-input" checked>
+                                                    Pause video when checkpoint appears
+                                                </label>
+                                            </div>
+                                            <div class="form-check">
+                                                <label class="form-check-label">
+                                                    <input type="checkbox" class="form-check-input">
+                                                    Require response before continuing
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <!-- Checkpoint 2 -->
+                                        <div class="checkpoint-card">
+                                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                                <div>
+                                                    <h5 class="mb-2">Checkpoint 2</h5>
+                                                    <span class="time-marker"><i class="ti-time"></i> 12:15</span>
+                                                </div>
+                                                <button class="btn btn-sm btn-outline-danger"
+                                                    onclick="this.parentElement.parentElement.parentElement.remove()">
+                                                    <i class="ti-trash"></i>
+                                                </button>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Trigger Time (mm:ss)</label>
+                                                <input type="text" class="form-control" value="12:15"
+                                                    placeholder="e.g., 12:15">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Checkpoint Type</label>
+                                                <select class="form-control">
+                                                    <option value="reflection">Reflection Question</option>
+                                                    <option value="quiz" selected>Quick Quiz</option>
+                                                    <option value="note">Important Note</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Question/Message</label>
+                                                <textarea class="form-control"
+                                                    rows="3">Quick Check: Can you name three primitive data types?</textarea>
+                                            </div>
+                                            <div class="form-check">
+                                                <label class="form-check-label">
+                                                    <input type="checkbox" class="form-check-input" checked>
+                                                    Pause video when checkpoint appears
+                                                </label>
+                                            </div>
+                                            <div class="form-check">
+                                                <label class="form-check-label">
+                                                    <input type="checkbox" class="form-check-input" checked>
+                                                    Require response before continuing
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <!-- Checkpoint 3 -->
+                                        <div class="checkpoint-card">
+                                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                                <div>
+                                                    <h5 class="mb-2">Checkpoint 3</h5>
+                                                    <span class="time-marker"><i class="ti-time"></i> 20:00</span>
+                                                </div>
+                                                <button class="btn btn-sm btn-outline-danger"
+                                                    onclick="this.parentElement.parentElement.parentElement.remove()">
+                                                    <i class="ti-trash"></i>
+                                                </button>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Trigger Time (mm:ss)</label>
+                                                <input type="text" class="form-control" value="20:00"
+                                                    placeholder="e.g., 20:00">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Checkpoint Type</label>
+                                                <select class="form-control">
+                                                    <option value="reflection">Reflection Question</option>
+                                                    <option value="quiz">Quick Quiz</option>
+                                                    <option value="note" selected>Important Note</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Question/Message</label>
+                                                <textarea class="form-control"
+                                                    rows="3">⚠️ Important: Remember to practice these concepts with hands-on coding exercises!</textarea>
+                                            </div>
+                                            <div class="form-check">
+                                                <label class="form-check-label">
+                                                    <input type="checkbox" class="form-check-input">
+                                                    Pause video when checkpoint appears
+                                                </label>
+                                            </div>
+                                            <div class="form-check">
+                                                <label class="form-check-label">
+                                                    <input type="checkbox" class="form-check-input">
+                                                    Require response before continuing
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mt-4">
+                                        <button class="btn btn-primary mr-2" onclick="saveCheckpoints()">
+                                            <i class="ti-save"></i> Save All Checkpoints
+                                        </button>
+                                        <button class="btn btn-outline-secondary"
+                                            onclick="window.location.href='quiz-management.html'">
+                                            Cancel
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 grid-margin">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="card-title">Statistics</h4>
+                                    <div class="mt-3">
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span class="text-muted">Total Checkpoints</span>
+                                            <strong>47</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span class="text-muted">Reflection Questions</span>
+                                            <strong>23</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span class="text-muted">Quick Quizzes</span>
+                                            <strong>18</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <span class="text-muted">Important Notes</span>
+                                            <strong>6</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <h4 class="card-title">Checkpoint Guidelines</h4>
+                                    <div class="mt-3">
+                                        <h6><i class="ti-info-alt text-info"></i> Best Practices</h6>
+                                        <ul class="text-muted">
+                                            <li>Place checkpoints at natural breaks in content</li>
+                                            <li>Keep questions concise and focused</li>
+                                            <li>Use reflection questions to encourage critical thinking</li>
+                                            <li>Limit to 3-5 checkpoints per video</li>
+                                        </ul>
+                                    </div>
+                                    <div class="mt-4">
+                                        <h6><i class="ti-bookmark text-warning"></i> Checkpoint Types</h6>
+                                        <div class="mt-2">
+                                            <p class="mb-2"><strong>Reflection Question:</strong></p>
+                                            <small class="text-muted">Open-ended questions that encourage students to
+                                                think deeply about the content</small>
+                                        </div>
+                                        <div class="mt-3">
+                                            <p class="mb-2"><strong>Quick Quiz:</strong></p>
+                                            <small class="text-muted">Short questions to check understanding before
+                                                moving forward</small>
+                                        </div>
+                                        <div class="mt-3">
+                                            <p class="mb-2"><strong>Important Note:</strong></p>
+                                            <small class="text-muted">Highlight key concepts or reminders for
+                                                students</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="footer">
+                    <div class="d-sm-flex justify-content-center justify-content-sm-between">
+                        <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">Copyright © 2025
+                            EduFlipped. All rights reserved.</span>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script src="../vendors/js/vendor.bundle.base.js"></script>
+    <script src="../js/off-canvas.js"></script>
+    <script src="../js/hoverable-collapse.js"></script>
+    <script src="../js/template.js"></script>
+    <script src="../js/settings.js"></script>
+    <script src="../js/todolist.js"></script>
+    <script>
+        let checkpointCounter = 3;
+
+        function addCheckpoint() {
+            checkpointCounter++;
+            const container = document.getElementById('checkpoints-container');
+            const checkpoint = document.createElement('div');
+            checkpoint.className = 'checkpoint-card';
+            checkpoint.innerHTML = `
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div>
+            <h5 class="mb-2">Checkpoint ${checkpointCounter}</h5>
+            <span class="time-marker"><i class="ti-time"></i> 00:00</span>
+          </div>
+          <button class="btn btn-sm btn-outline-danger" onclick="this.parentElement.parentElement.parentElement.remove()">
+            <i class="ti-trash"></i>
+          </button>
+        </div>
+        <div class="form-group">
+          <label>Trigger Time (mm:ss)</label>
+          <input type="text" class="form-control" placeholder="e.g., 05:30">
+        </div>
+        <div class="form-group">
+          <label>Checkpoint Type</label>
+          <select class="form-control">
+            <option value="reflection">Reflection Question</option>
+            <option value="quiz">Quick Quiz</option>
+            <option value="note">Important Note</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Question/Message</label>
+          <textarea class="form-control" rows="3" placeholder="Enter your question or message"></textarea>
+        </div>
+        <div class="form-check">
+          <label class="form-check-label">
+            <input type="checkbox" class="form-check-input" checked>
+            Pause video when checkpoint appears
+          </label>
+        </div>
+        <div class="form-check">
+          <label class="form-check-label">
+            <input type="checkbox" class="form-check-input">
+            Require response before continuing
+          </label>
+        </div>
+      `;
+            container.appendChild(checkpoint);
+        }
+
+        function saveCheckpoints() {
+            const course = document.getElementById('checkpoint-course').value;
+            const video = document.getElementById('checkpoint-video').value;
+
+            if (!course || !video) {
+                alert('Please select a course and video first!');
+                return;
+            }
+
+            // Collect checkpoint data
+            const checkpoints = [];
+            document.querySelectorAll('.checkpoint-card').forEach(card => {
+                const inputs = card.querySelectorAll('input, select, textarea');
+                checkpoints.push({
+                    time: inputs[0].value,
+                    type: inputs[1].value,
+                    message: inputs[2].value,
+                    pauseVideo: inputs[3].checked,
+                    requireResponse: inputs[4].checked
+                });
+            });
+
+            // Save to localStorage
+            const savedCheckpoints = JSON.parse(localStorage.getItem('checkpoints') || '{}');
+            const key = `${course}-${video}`;
+            savedCheckpoints[key] = checkpoints;
+            localStorage.setItem('checkpoints', JSON.stringify(savedCheckpoints));
+
+            alert('Checkpoints saved successfully!');
+        }
+    </script>
+</body>
+
+</html>

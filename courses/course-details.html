@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Course Details - EduSys</title>
+    <link rel="stylesheet" href="../vendors/feather/feather.css">
+    <link rel="stylesheet" href="../vendors/ti-icons/css/themify-icons.css">
+    <link rel="stylesheet" href="../vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="../css/vertical-layout-light/style.css">
+    <link rel="shortcut icon" href="../images/favicon.png" />
+</head>
+
+<body>
+    <div class="container-scroller">
+        <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+            <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+                <a class="navbar-brand brand-logo mr-5" href="../dashboard.html"><img src="../images/logo.svg"
+                        class="mr-2" alt="logo" /></a>
+                <a class="navbar-brand brand-logo-mini" href="../dashboard.html"><img src="../images/logo-mini.svg"
+                        alt="logo" /></a>
+            </div>
+            <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+                <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+                    <span class="icon-menu"></span>
+                </button>
+                <ul class="navbar-nav navbar-nav-right">
+                    <li class="nav-item nav-profile dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown">
+                            <img src="../images/faces/face28.jpg" alt="profile" />
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right navbar-dropdown"
+                            aria-labelledby="profileDropdown">
+                            <a class="dropdown-item"><i class="ti-settings text-primary"></i> Settings</a>
+                            <a class="dropdown-item"><i class="ti-power-off text-primary"></i> Logout</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="container-fluid page-body-wrapper">
+            <nav class="sidebar sidebar-offcanvas" id="sidebar">
+                <ul class="nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../dashboard.html">
+                            <i class="icon-grid menu-icon"></i>
+                            <span class="menu-title">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#courses-menu" aria-expanded="true"
+                            aria-controls="courses-menu">
+                            <i class="icon-paper menu-icon"></i>
+                            <span class="menu-title">Courses</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse show" id="courses-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link active" href="courses.html">All Courses</a>
+                                </li>
+                                <li class="nav-item"> <a class="nav-link" href="course-upload.html">Upload Course</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#quiz-menu" aria-expanded="false"
+                            aria-controls="quiz-menu">
+                            <i class="icon-help menu-icon"></i>
+                            <span class="menu-title">Quizzes</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse" id="quiz-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="../quizzes/quiz-management.html">Manage
+                                        Quizzes</a></li>
+                                <li class="nav-item"> <a class="nav-link" href="../quizzes/quiz-builder.html">Create
+                                        Quiz</a></li>
+                                <li class="nav-item"> <a class="nav-link"
+                                        href="../quizzes/checkpoint-manager.html">Checkpoints</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#student-menu" aria-expanded="false"
+                            aria-controls="student-menu">
+                            <i class="icon-head menu-icon"></i>
+                            <span class="menu-title">Student View</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse" id="student-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="../student/student-courses.html">My
+                                        Courses</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../admin/segmentation-rules.html">
+                            <i class="icon-cog menu-icon"></i>
+                            <span class="menu-title">CGPA Rules</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="main-panel">
+                <div class="content-wrapper">
+                    <div class="row">
+                        <div class="col-md-12 grid-margin">
+                            <div class="row">
+                                <div class="col-12 col-xl-8 mb-4 mb-xl-0">
+                                    <h3 class="font-weight-bold">Introduction to Computer Science</h3>
+                                    <h6 class="font-weight-normal mb-0">Course Details and Materials</h6>
+                                </div>
+                                <div class="col-12 col-xl-4">
+                                    <div class="justify-content-end d-flex">
+                                        <a href="courses.html" class="btn btn-outline-secondary btn-icon-text mr-2">
+                                            <i class="ti-arrow-left btn-icon-prepend"></i> Back
+                                        </a>
+                                        <a href="course-upload.html?id=1" class="btn btn-primary btn-icon-text">
+                                            <i class="ti-pencil btn-icon-prepend"></i> Edit Course
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-8 grid-margin stretch-card">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="card-title">Course Overview</h4>
+                                    <p class="card-description">This course provides a comprehensive introduction to
+                                        computer science fundamentals, covering programming basics, data structures, and
+                                        algorithmic thinking.</p>
+
+                                    <div class="mt-4">
+                                        <h5>Course Videos</h5>
+                                        <div class="list-group mt-3">
+                                            <div class="list-group-item">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <div class="d-flex align-items-center">
+                                                        <i class="icon-film text-primary mr-3"
+                                                            style="font-size: 24px;"></i>
+                                                        <div>
+                                                            <h6 class="mb-0">Module 1: Introduction to Programming</h6>
+                                                            <small class="text-muted">Duration: 45 minutes</small>
+                                                        </div>
+                                                    </div>
+                                                    <div>
+                                                        <span class="badge badge-success">2 Quizzes</span>
+                                                        <span class="badge badge-info ml-2">3 Checkpoints</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="list-group-item">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <div class="d-flex align-items-center">
+                                                        <i class="icon-film text-primary mr-3"
+                                                            style="font-size: 24px;"></i>
+                                                        <div>
+                                                            <h6 class="mb-0">Module 2: Variables and Data Types</h6>
+                                                            <small class="text-muted">Duration: 38 minutes</small>
+                                                        </div>
+                                                    </div>
+                                                    <div>
+                                                        <span class="badge badge-success">1 Quiz</span>
+                                                        <span class="badge badge-info ml-2">2 Checkpoints</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="list-group-item">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <div class="d-flex align-items-center">
+                                                        <i class="icon-film text-primary mr-3"
+                                                            style="font-size: 24px;"></i>
+                                                        <div>
+                                                            <h6 class="mb-0">Module 3: Control Structures</h6>
+                                                            <small class="text-muted">Duration: 52 minutes</small>
+                                                        </div>
+                                                    </div>
+                                                    <div>
+                                                        <span class="badge badge-success">2 Quizzes</span>
+                                                        <span class="badge badge-info ml-2">4 Checkpoints</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 grid-margin stretch-card">
+                            <div class="card">
+
+                                <div class="card-body">
+                                    <h4 class="card-title">Quick Actions</h4>
+                                    <div class="mt-3">
+                                        <a href="../quizzes/quiz-builder.html?courseId=1"
+                                            class="btn btn-outline-primary btn-block mb-2">
+                                            <i class="ti-plus"></i> Add Quiz
+                                        </a>
+                                        <a href="../quizzes/checkpoint-manager.html?courseId=1"
+                                            class="btn btn-outline-info btn-block mb-2">
+                                            <i class="ti-bookmark"></i> Add Checkpoint
+                                        </a>
+                                        <button class="btn btn-outline-warning btn-block mb-2">
+                                            <i class="ti-stats-up"></i> View Analytics
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="card-body">
+                                    <h4 class="card-title">Course Information</h4>
+                                    <div class="mt-3">
+                                        <div class="mb-3">
+                                            <small class="text-muted">Department</small>
+                                            <p class="mb-0"><span class="badge badge-info">Computer Science</span></p>
+                                        </div>
+                                        <div class="mb-3">
+                                            <small class="text-muted">Level</small>
+                                            <p class="mb-0">100</p>
+                                        </div>
+                                        <div class="mb-3">
+                                            <small class="text-muted">Instructor</small>
+                                            <p class="mb-0">Dr. John Smith</p>
+                                        </div>
+                                        <div class="mb-3">
+                                            <small class="text-muted">Duration</small>
+                                            <p class="mb-0">8 weeks</p>
+                                        </div>
+                                        <div class="mb-3">
+                                            <small class="text-muted">Status</small>
+                                            <p class="mb-0"><span class="badge badge-success">Active</span></p>
+                                        </div>
+                                        <div class="mb-3">
+                                            <small class="text-muted">Students Enrolled</small>
+                                            <p class="mb-0">145 students</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="footer">
+                    <div class="d-sm-flex justify-content-center justify-content-sm-between">
+                        <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">Copyright © 2025
+                            EduFlipped. All rights reserved.</span>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script src="../vendors/js/vendor.bundle.base.js"></script>
+    <script src="../js/off-canvas.js"></script>
+    <script src="../js/hoverable-collapse.js"></script>
+    <script src="../js/template.js"></script>
+    <script src="../js/settings.js"></script>
+    <script src="../js/todolist.js"></script>
+</body>
+
+</html>

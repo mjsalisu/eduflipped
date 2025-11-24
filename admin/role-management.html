@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Role Management - EduSys</title>
+    <link rel="stylesheet" href="../vendors/feather/feather.css">
+    <link rel="stylesheet" href="../vendors/ti-icons/css/themify-icons.css">
+    <link rel="stylesheet" href="../vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="../vendors/datatables.net-bs4/dataTables.bootstrap4.css">
+    <link rel="stylesheet" href="../css/vertical-layout-light/style.css">
+    <link rel="shortcut icon" href="../images/favicon.png" />
+</head>
+
+<body>
+    <div class="container-scroller">
+        <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+            <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+                <a class="navbar-brand brand-logo mr-5" href="../dashboard.html"><img src="../images/logo.svg"
+                        class="mr-2" alt="logo" /></a>
+                <a class="navbar-brand brand-logo-mini" href="../dashboard.html"><img src="../images/logo-mini.svg"
+                        alt="logo" /></a>
+            </div>
+            <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+                <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+                    <span class="icon-menu"></span>
+                </button>
+                <ul class="navbar-nav navbar-nav-right">
+                    <li class="nav-item nav-profile dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown">
+                            <img src="../images/faces/face28.jpg" alt="profile" />
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right navbar-dropdown"
+                            aria-labelledby="profileDropdown">
+                            <a class="dropdown-item" href="../user/profile.html"><i class="ti-user text-primary"></i>
+                                Profile</a>
+                            <a class="dropdown-item" href="../user/settings.html"><i
+                                    class="ti-settings text-primary"></i> Settings</a>
+                            <a class="dropdown-item"><i class="ti-power-off text-primary"></i> Logout</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="container-fluid page-body-wrapper">
+            <nav class="sidebar sidebar-offcanvas" id="sidebar">
+                <ul class="nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../dashboard.html">
+                            <i class="icon-grid menu-icon"></i>
+                            <span class="menu-title">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#courses-menu" aria-expanded="false"
+                            aria-controls="courses-menu">
+                            <i class="icon-paper menu-icon"></i>
+                            <span class="menu-title">Courses</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse" id="courses-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="../courses/courses.html">All Courses</a>
+                                </li>
+                                <li class="nav-item"> <a class="nav-link" href="../courses/create-course.html">Create
+                                        Course</a></li>
+                                <li class="nav-item"> <a class="nav-link" href="../courses/upload-videos.html">Upload
+                                        Videos</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#quiz-menu" aria-expanded="false"
+                            aria-controls="quiz-menu">
+                            <i class="icon-help menu-icon"></i>
+                            <span class="menu-title">Quizzes</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse" id="quiz-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="../quizzes/quiz-management.html">Manage
+                                        Quizzes</a></li>
+                                <li class="nav-item"> <a class="nav-link" href="../quizzes/quiz-builder.html">Create
+                                        Quiz</a></li>
+                                <li class="nav-item"> <a class="nav-link"
+                                        href="../quizzes/checkpoint-manager.html">Checkpoints</a></li>
+                                <li class="nav-item"> <a class="nav-link" href="../quizzes/grade-submissions.html">Grade
+                                        Submissions</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#student-menu" aria-expanded="false"
+                            aria-controls="student-menu">
+                            <i class="icon-head menu-icon"></i>
+                            <span class="menu-title">Student View</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse" id="student-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="../student/student-courses.html">My
+                                        Courses</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#admin-menu" aria-expanded="false"
+                            aria-controls="admin-menu">
+                            <i class="icon-cog menu-icon"></i>
+                            <span class="menu-title">Admin</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse show" id="admin-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="segmentation-rules.html">CGPA Rules</a>
+                                </li>
+                                <li class="nav-item"> <a class="nav-link active" href="role-management.html">Role
+                                        Management</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#user-menu" aria-expanded="false"
+                            aria-controls="user-menu">
+                            <i class="icon-user menu-icon"></i>
+                            <span class="menu-title">Profile</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse" id="user-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="../user/profile.html">My Profile</a>
+                                </li>
+                                <li class="nav-item"> <a class="nav-link" href="../user/settings.html">Settings</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="main-panel">
+                <div class="content-wrapper">
+                    <div class="row">
+                        <div class="col-md-12 grid-margin">
+                            <h3 class="font-weight-bold">Role Management</h3>
+                            <h6 class="font-weight-normal mb-0">Manage user roles and approve upgrade requests</h6>
+                        </div>
+                    </div>
+
+                    <!-- Statistics -->
+                    <div class="row">
+                        <div class="col-md-3 grid-margin stretch-card">
+                            <div class="card">
+                                <div class="card-body">
+                                    <p class="card-title text-md-center text-xl-left">Pending Requests</p>
+                                    <div
+                                        class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center">
+                                        <h3 class="mb-0 mb-md-2 mb-xl-0 order-md-1 order-xl-0" id="pending-count">0</h3>
+                                        <i class="ti-time icon-md text-muted mb-0 mb-md-3 mb-xl-0"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 grid-margin stretch-card">
+                            <div class="card">
+                                <div class="card-body">
+                                    <p class="card-title text-md-center text-xl-left">Total Students</p>
+                                    <div
+                                        class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center">
+                                        <h3 class="mb-0 mb-md-2 mb-xl-0 order-md-1 order-xl-0">446</h3>
+                                        <i class="ti-user icon-md text-muted mb-0 mb-md-3 mb-xl-0"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 grid-margin stretch-card">
+                            <div class="card">
+                                <div class="card-body">
+                                    <p class="card-title text-md-center text-xl-left">Total Instructors</p>
+                                    <div
+                                        class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center">
+                                        <h3 class="mb-0 mb-md-2 mb-xl-0 order-md-1 order-xl-0">23</h3>
+                                        <i class="ti-briefcase icon-md text-muted mb-0 mb-md-3 mb-xl-0"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 grid-margin stretch-card">
+                            <div class="card">
+                                <div class="card-body">
+                                    <p class="card-title text-md-center text-xl-left">Total Admins</p>
+                                    <div
+                                        class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center">
+                                        <h3 class="mb-0 mb-md-2 mb-xl-0 order-md-1 order-xl-0">3</h3>
+                                        <i class="ti-shield icon-md text-muted mb-0 mb-md-3 mb-xl-0"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pending Requests -->
+                    <div class="row">
+                        <div class="col-md-12 grid-margin stretch-card">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="card-title">Pending Role Upgrade Requests</h4>
+                                    <div class="table-responsive mt-3">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>User</th>
+                                                    <th>Email</th>
+                                                    <th>Current Role</th>
+                                                    <th>Requested Role</th>
+                                                    <th>Reason</th>
+                                                    <th>Request Date</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="pending-requests">
+                                                <tr>
+                                                    <td colspan="7" class="text-center text-muted">No pending requests
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- All Users -->
+                    <div class="row">
+                        <div class="col-md-12 grid-margin stretch-card">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="card-title">All Users</h4>
+                                    <div class="table-responsive mt-3">
+                                        <table class="table table-hover" id="usersTable">
+                                            <thead>
+                                                <tr>
+                                                    <th>Name</th>
+                                                    <th>Email</th>
+                                                    <th>Role</th>
+                                                    <th>Joined Date</th>
+                                                    <th>Status</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="all-users">
+                                                <tr>
+                                                    <td>John Doe</td>
+                                                    <td>john.doe@example.com</td>
+                                                    <td><span class="badge badge-primary">Student</span></td>
+                                                    <td>Jan 15, 2025</td>
+                                                    <td><span class="badge badge-success">Active</span></td>
+                                                    <td>
+                                                        <button class="btn btn-sm btn-outline-primary"
+                                                            onclick="changeRole(1)"><i class="ti-pencil"></i></button>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="footer">
+                    <div class="d-sm-flex justify-content-center justify-content-sm-between">
+                        <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">Copyright © 2025
+                            EduFlipped. All rights reserved.</span>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script src="../vendors/js/vendor.bundle.base.js"></script>
+    <script src="../vendors/datatables.net/jquery.dataTables.js"></script>
+    <script src="../vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
+    <script src="../js/off-canvas.js"></script>
+    <script src="../js/hoverable-collapse.js"></script>
+    <script src="../js/template.js"></script>
+    <script src="../js/settings.js"></script>
+    <script src="../js/todolist.js"></script>
+    <script>
+        // Load pending requests
+        function loadPendingRequests() {
+            const requests = JSON.parse(localStorage.getItem('roleRequests') || '[]');
+            const pending = requests.filter(r => r.status === 'pending');
+            document.getElementById('pending-count').textContent = pending.length;
+
+            const tbody = document.getElementById('pending-requests');
+            if (pending.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">No pending requests</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = pending.map(req => `
+                <tr>
+                    <td>${req.userName}</td>
+                    <td>${req.userEmail}</td>
+                    <td><span class="badge badge-secondary">${req.currentRole}</span></td>
+                    <td><span class="badge badge-primary">${req.requestedRole}</span></td>
+                    <td>${req.reason}</td>
+                    <td>${new Date(req.requestDate).toLocaleDateString()}</td>
+                    <td>
+                        <button class="btn btn-sm btn-success" onclick="approveRequest(${req.id})">
+                            <i class="ti-check"></i> Approve
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="rejectRequest(${req.id})">
+                            <i class="ti-close"></i> Reject
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function approveRequest(requestId) {
+            if (!confirm('Approve this role upgrade request?')) return;
+
+            const requests = JSON.parse(localStorage.getItem('roleRequests') || '[]');
+            const request = requests.find(r => r.id === requestId);
+            if (!request) return;
+
+            request.status = 'approved';
+            request.reviewDate = new Date().toISOString();
+            localStorage.setItem('roleRequests', JSON.stringify(requests));
+
+            // Update user role
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            if (currentUser.id === request.userId) {
+                currentUser.role = request.requestedRole;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            }
+
+            alert('Role upgrade approved successfully!');
+            loadPendingRequests();
+        }
+
+        function rejectRequest(requestId) {
+            if (!confirm('Reject this role upgrade request?')) return;
+
+            const requests = JSON.parse(localStorage.getItem('roleRequests') || '[]');
+            const request = requests.find(r => r.id === requestId);
+            if (!request) return;
+
+            request.status = 'rejected';
+            request.reviewDate = new Date().toISOString();
+            localStorage.setItem('roleRequests', JSON.stringify(requests));
+
+            alert('Role upgrade request rejected.');
+            loadPendingRequests();
+        }
+
+        function changeRole(userId) {
+            const newRole = prompt('Enter new role (student/instructor/admin):');
+            if (!newRole || !['student', 'instructor', 'admin'].includes(newRole.toLowerCase())) {
+                alert('Invalid role!');
+                return;
+            }
+            alert('Role updated successfully!');
+        }
+
+        // Initialize DataTable
+        $(document).ready(function () {
+            $('#usersTable').DataTable({
+                "pageLength": 10,
+                "order": [[0, "asc"]]
+            });
+            loadPendingRequests();
+        });
+    </script>
+</body>
+
+</html>

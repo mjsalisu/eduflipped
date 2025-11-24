@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>All Courses - EduSys</title>
+    <link rel="stylesheet" href="../vendors/feather/feather.css">
+    <link rel="stylesheet" href="../vendors/ti-icons/css/themify-icons.css">
+    <link rel="stylesheet" href="../vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="../vendors/datatables.net-bs4/dataTables.bootstrap4.css">
+    <link rel="stylesheet" href="../css/vertical-layout-light/style.css">
+    <link rel="shortcut icon" href="../images/favicon.png" />
+</head>
+
+<body>
+    <div class="container-scroller">
+        <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+            <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+                <a class="navbar-brand brand-logo mr-5" href="../dashboard.html"><img src="../images/logo.svg"
+                        class="mr-2" alt="logo" /></a>
+                <a class="navbar-brand brand-logo-mini" href="../dashboard.html"><img src="../images/logo-mini.svg"
+                        alt="logo" /></a>
+            </div>
+            <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+                <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+                    <span class="icon-menu"></span>
+                </button>
+                <ul class="navbar-nav navbar-nav-right">
+                    <li class="nav-item nav-profile dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown">
+                            <img src="../images/faces/face28.jpg" alt="profile" />
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right navbar-dropdown"
+                            aria-labelledby="profileDropdown">
+                            <a class="dropdown-item"><i class="ti-settings text-primary"></i> Settings</a>
+                            <a class="dropdown-item"><i class="ti-power-off text-primary"></i> Logout</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="container-fluid page-body-wrapper">
+            <nav class="sidebar sidebar-offcanvas" id="sidebar">
+                <ul class="nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../dashboard.html">
+                            <i class="icon-grid menu-icon"></i>
+                            <span class="menu-title">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#courses-menu" aria-expanded="true"
+                            aria-controls="courses-menu">
+                            <i class="icon-paper menu-icon"></i>
+                            <span class="menu-title">Courses</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse show" id="courses-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link active" href="courses.html">All Courses</a>
+                                </li>
+                                <li class="nav-item"> <a class="nav-link" href="create-course.html">Create Course</a>
+                                </li>
+                                <li class="nav-item"> <a class="nav-link" href="upload-videos.html">Upload Videos</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#quiz-menu" aria-expanded="false"
+                            aria-controls="quiz-menu">
+                            <i class="icon-help menu-icon"></i>
+                            <span class="menu-title">Quizzes</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse" id="quiz-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="../quizzes/quiz-management.html">Manage
+                                        Quizzes</a></li>
+                                <li class="nav-item"> <a class="nav-link" href="../quizzes/quiz-builder.html">Create
+                                        Quiz</a></li>
+                                <li class="nav-item"> <a class="nav-link"
+                                        href="../quizzes/checkpoint-manager.html">Checkpoints</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#student-menu" aria-expanded="false"
+                            aria-controls="student-menu">
+                            <i class="icon-head menu-icon"></i>
+                            <span class="menu-title">Student View</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse" id="student-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="../student/student-courses.html">My
+                                        Courses</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../admin/segmentation-rules.html">
+                            <i class="icon-cog menu-icon"></i>
+                            <span class="menu-title">CGPA Rules</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="main-panel">
+                <div class="content-wrapper">
+                    <div class="row">
+                        <div class="col-md-12 grid-margin">
+                            <div class="row">
+                                <div class="col-12 col-xl-8 mb-4 mb-xl-0">
+                                    <h3 class="font-weight-bold">All Courses</h3>
+                                    <h6 class="font-weight-normal mb-0">Manage and view all courses in the system</h6>
+                                </div>
+                                <div class="col-12 col-xl-4">
+                                    <div class="justify-content-end d-flex">
+                                        <a href="create-course.html" class="btn btn-primary btn-icon-text">
+                                            <i class="ti-plus btn-icon-prepend"></i>
+                                            Create New Course
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Statistics -->
+                    <div class="row">
+                        <div class="col-md-3 grid-margin stretch-card">
+                            <div class="card card-tale">
+                                <div class="card-body">
+                                    <p class="mb-4">Total Courses</p>
+                                    <p class="fs-30 mb-2">12</p>
+                                    <p>Across all departments</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 grid-margin stretch-card">
+                            <div class="card card-dark-blue">
+                                <div class="card-body">
+                                    <p class="mb-4">Active Courses</p>
+                                    <p class="fs-30 mb-2">9</p>
+                                    <p>Currently running</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 grid-margin stretch-card">
+                            <div class="card card-light-blue">
+                                <div class="card-body">
+                                    <p class="mb-4">Total Videos</p>
+                                    <p class="fs-30 mb-2">47</p>
+                                    <p>Uploaded materials</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 grid-margin stretch-card">
+                            <div class="card card-light-danger">
+                                <div class="card-body">
+                                    <p class="mb-4">Enrolled Students</p>
+                                    <p class="fs-30 mb-2">446</p>
+                                    <p>Total enrollments</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Courses Table -->
+                    <div class="row">
+                        <div class="col-lg-12 grid-margin stretch-card">
+                            <div class="card">
+                                <div class="card-body">
+                                    <p class="card-title">Advanced Table</p>
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="table-responsive">
+                                                <table id="coursesTable" class="display expandable-table"
+                                                    style="width:100%">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Course Code</th>
+                                                            <th>Course Title</th>
+                                                            <th>Department</th>
+                                                            <th>Level</th>
+                                                            <th>Instructor</th>
+                                                            <th>Videos</th>
+                                                            <th>Students</th>
+                                                            <th>Status</th>
+                                                            <th>Actions</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>CSC101</td>
+                                                            <td>Introduction to Computer Science</td>
+                                                            <td>Computer Science</td>
+                                                            <td>100</td>
+                                                            <td>Dr. John Smith</td>
+                                                            <td>12</td>
+                                                            <td>89</td>
+                                                            <td><span class="badge badge-success">Active</span></td>
+                                                            <td>
+                                                                <button class="btn btn-sm btn-outline-primary"
+                                                                    onclick="viewCourse(1)">
+                                                                    <i class="ti-eye"></i>
+                                                                </button>
+                                                                <button class="btn btn-sm btn-outline-warning"
+                                                                    onclick="editCourse(1)">
+                                                                    <i class="ti-pencil"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>CSC201</td>
+                                                            <td>Data Structures and Algorithms</td>
+                                                            <td>Computer Science</td>
+                                                            <td>200</td>
+                                                            <td>Prof. Emily Davis</td>
+                                                            <td>15</td>
+                                                            <td>76</td>
+                                                            <td><span class="badge badge-success">Active</span></td>
+                                                            <td>
+                                                                <button class="btn btn-sm btn-outline-primary"
+                                                                    onclick="viewCourse(2)">
+                                                                    <i class="ti-eye"></i>
+                                                                </button>
+                                                                <button class="btn btn-sm btn-outline-warning"
+                                                                    onclick="editCourse(2)">
+                                                                    <i class="ti-pencil"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>CSC301</td>
+                                                            <td>Database Management Systems</td>
+                                                            <td>Computer Science</td>
+                                                            <td>300</td>
+                                                            <td>Dr. Michael Chen</td>
+                                                            <td>10</td>
+                                                            <td>54</td>
+                                                            <td><span class="badge badge-success">Active</span></td>
+                                                            <td>
+                                                                <button class="btn btn-sm btn-outline-primary"
+                                                                    onclick="viewCourse(3)">
+                                                                    <i class="ti-eye"></i>
+                                                                </button>
+                                                                <button class="btn btn-sm btn-outline-warning"
+                                                                    onclick="editCourse(3)">
+                                                                    <i class="ti-pencil"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>CSC401</td>
+                                                            <td>Artificial Intelligence</td>
+                                                            <td>Computer Science</td>
+                                                            <td>400</td>
+                                                            <td>Dr. Sarah Williams</td>
+                                                            <td>8</td>
+                                                            <td>42</td>
+                                                            <td><span class="badge badge-warning">Draft</span></td>
+                                                            <td>
+                                                                <button class="btn btn-sm btn-outline-primary"
+                                                                    onclick="viewCourse(4)">
+                                                                    <i class="ti-eye"></i>
+                                                                </button>
+                                                                <button class="btn btn-sm btn-outline-warning"
+                                                                    onclick="editCourse(4)">
+                                                                    <i class="ti-pencil"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>MTH101</td>
+                                                            <td>Calculus I</td>
+                                                            <td>Mathematics</td>
+                                                            <td>100</td>
+                                                            <td>Prof. David Brown</td>
+                                                            <td>14</td>
+                                                            <td>102</td>
+                                                            <td><span class="badge badge-success">Active</span></td>
+                                                            <td>
+                                                                <button class="btn btn-sm btn-outline-primary"
+                                                                    onclick="viewCourse(5)">
+                                                                    <i class="ti-eye"></i>
+                                                                </button>
+                                                                <button class="btn btn-sm btn-outline-warning"
+                                                                    onclick="editCourse(5)">
+                                                                    <i class="ti-pencil"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>PHY201</td>
+                                                            <td>Classical Mechanics</td>
+                                                            <td>Physics</td>
+                                                            <td>200</td>
+                                                            <td>Dr. James Wilson</td>
+                                                            <td>11</td>
+                                                            <td>67</td>
+                                                            <td><span class="badge badge-success">Active</span></td>
+                                                            <td>
+                                                                <button class="btn btn-sm btn-outline-primary"
+                                                                    onclick="viewCourse(6)">
+                                                                    <i class="ti-eye"></i>
+                                                                </button>
+                                                                <button class="btn btn-sm btn-outline-warning"
+                                                                    onclick="editCourse(6)">
+                                                                    <i class="ti-pencil"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>CHM101</td>
+                                                            <td>General Chemistry</td>
+                                                            <td>Chemistry</td>
+                                                            <td>100</td>
+                                                            <td>Prof. Lisa Anderson</td>
+                                                            <td>13</td>
+                                                            <td>95</td>
+                                                            <td><span class="badge badge-success">Active</span></td>
+                                                            <td>
+                                                                <button class="btn btn-sm btn-outline-primary"
+                                                                    onclick="viewCourse(7)">
+                                                                    <i class="ti-eye"></i>
+                                                                </button>
+                                                                <button class="btn btn-sm btn-outline-warning"
+                                                                    onclick="editCourse(7)">
+                                                                    <i class="ti-pencil"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>ENG301</td>
+                                                            <td>Software Engineering</td>
+                                                            <td>Engineering</td>
+                                                            <td>300</td>
+                                                            <td>Dr. Robert Taylor</td>
+                                                            <td>9</td>
+                                                            <td>48</td>
+                                                            <td><span class="badge badge-success">Active</span></td>
+                                                            <td>
+                                                                <button class="btn btn-sm btn-outline-primary"
+                                                                    onclick="viewCourse(8)">
+                                                                    <i class="ti-eye"></i>
+                                                                </button>
+                                                                <button class="btn btn-sm btn-outline-warning"
+                                                                    onclick="editCourse(8)">
+                                                                    <i class="ti-pencil"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>BUS201</td>
+                                                            <td>Principles of Management</td>
+                                                            <td>Business Administration</td>
+                                                            <td>200</td>
+                                                            <td>Prof. Maria Garcia</td>
+                                                            <td>12</td>
+                                                            <td>83</td>
+                                                            <td><span class="badge badge-success">Active</span></td>
+                                                            <td>
+                                                                <button class="btn btn-sm btn-outline-primary"
+                                                                    onclick="viewCourse(9)">
+                                                                    <i class="ti-eye"></i>
+                                                                </button>
+                                                                <button class="btn btn-sm btn-outline-warning"
+                                                                    onclick="editCourse(9)">
+                                                                    <i class="ti-pencil"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>ECO101</td>
+                                                            <td>Microeconomics</td>
+                                                            <td>Economics</td>
+                                                            <td>100</td>
+                                                            <td>Dr. Thomas Martinez</td>
+                                                            <td>10</td>
+                                                            <td>71</td>
+                                                            <td><span class="badge badge-danger">Archived</span></td>
+                                                            <td>
+                                                                <button class="btn btn-sm btn-outline-primary"
+                                                                    onclick="viewCourse(10)">
+                                                                    <i class="ti-eye"></i>
+                                                                </button>
+                                                                <button class="btn btn-sm btn-outline-warning"
+                                                                    onclick="editCourse(10)">
+                                                                    <i class="ti-pencil"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>BIO201</td>
+                                                            <td>Cell Biology</td>
+                                                            <td>Biology</td>
+                                                            <td>200</td>
+                                                            <td>Prof. Jennifer Lee</td>
+                                                            <td>11</td>
+                                                            <td>58</td>
+                                                            <td><span class="badge badge-success">Active</span></td>
+                                                            <td>
+                                                                <button class="btn btn-sm btn-outline-primary"
+                                                                    onclick="viewCourse(11)">
+                                                                    <i class="ti-eye"></i>
+                                                                </button>
+                                                                <button class="btn btn-sm btn-outline-warning"
+                                                                    onclick="editCourse(11)">
+                                                                    <i class="ti-pencil"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>CSC302</td>
+                                                            <td>Operating Systems</td>
+                                                            <td>Computer Science</td>
+                                                            <td>300</td>
+                                                            <td>Dr. Kevin White</td>
+                                                            <td>13</td>
+                                                            <td>61</td>
+                                                            <td><span class="badge badge-success">Active</span></td>
+                                                            <td>
+                                                                <button class="btn btn-sm btn-outline-primary"
+                                                                    onclick="viewCourse(12)">
+                                                                    <i class="ti-eye"></i>
+                                                                </button>
+                                                                <button class="btn btn-sm btn-outline-warning"
+                                                                    onclick="editCourse(12)">
+                                                                    <i class="ti-pencil"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="footer">
+                    <div class="d-sm-flex justify-content-center justify-content-sm-between">
+                        <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">Copyright © 2025
+                            EduFlipped. All rights reserved.</span>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script src="../vendors/js/vendor.bundle.base.js"></script>
+    <script src="../vendors/datatables.net/jquery.dataTables.js"></script>
+    <script src="../vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
+    <script src="../js/dataTables.select.min.js"></script>
+    <script src="../js/off-canvas.js"></script>
+    <script src="../js/hoverable-collapse.js"></script>
+    <script src="../js/template.js"></script>
+    <script src="../js/settings.js"></script>
+    <script src="../js/todolist.js"></script>
+    <script>
+        // Initialize DataTable with search and pagination
+        $(document).ready(function () {
+            $('#coursesTable').DataTable({
+                "pageLength": 10,
+                "lengthMenu": [[10, 25, 50, -1], [10, 25, 50, "All"]],
+                "order": [[0, "asc"]],
+                "columnDefs": [
+                    { "orderable": false, "targets": 8 } // Disable sorting on Actions column
+                ]
+            });
+        });
+
+        function viewCourse(id) {
+            window.location.href = 'course-details.html?id=' + id;
+        }
+
+        function editCourse(id) {
+            window.location.href = 'create-course.html?id=' + id;
+        }
+
+        function deleteCourse(id) {
+            if (confirm('Are you sure you want to delete this course? This action cannot be undone.')) {
+                alert('Course deleted successfully!');
+                location.reload();
+            }
+        }
+    </script>
+</body>
+
+</html>

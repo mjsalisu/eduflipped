@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Upload Videos - EduSys</title>
+    <link rel="stylesheet" href="../vendors/feather/feather.css">
+    <link rel="stylesheet" href="../vendors/ti-icons/css/themify-icons.css">
+    <link rel="stylesheet" href="../vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="../vendors/select2/select2.min.css">
+    <link rel="stylesheet" href="../vendors/select2-bootstrap-theme/select2-bootstrap.min.css">
+    <link rel="stylesheet" href="../css/vertical-layout-light/style.css">
+    <link rel="shortcut icon" href="../images/favicon.png" />
+    <style>
+        .upload-area {
+            border: 2px dashed #b66dff;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            background: #f8f9fa;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-area:hover {
+            background: #e9ecef;
+            border-color: #8e44ad;
+        }
+
+        .upload-area.dragover {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+
+        .video-item {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .video-metadata {
+            font-size: 12px;
+            color: #6c757d;
+        }
+
+        .size-limit-info {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 4px;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-scroller">
+        <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+            <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+                <a class="navbar-brand brand-logo mr-5" href="../dashboard.html"><img src="../images/logo.svg"
+                        class="mr-2" alt="logo" /></a>
+                <a class="navbar-brand brand-logo-mini" href="../dashboard.html"><img src="../images/logo-mini.svg"
+                        alt="logo" /></a>
+            </div>
+            <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+                <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+                    <span class="icon-menu"></span>
+                </button>
+                <ul class="navbar-nav navbar-nav-right">
+                    <li class="nav-item nav-profile dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown">
+                            <img src="../images/faces/face28.jpg" alt="profile" />
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right navbar-dropdown"
+                            aria-labelledby="profileDropdown">
+                            <a class="dropdown-item"><i class="ti-settings text-primary"></i> Settings</a>
+                            <a class="dropdown-item"><i class="ti-power-off text-primary"></i> Logout</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="container-fluid page-body-wrapper">
+            <nav class="sidebar sidebar-offcanvas" id="sidebar">
+                <ul class="nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../dashboard.html">
+                            <i class="icon-grid menu-icon"></i>
+                            <span class="menu-title">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#courses-menu" aria-expanded="true"
+                            aria-controls="courses-menu">
+                            <i class="icon-paper menu-icon"></i>
+                            <span class="menu-title">Courses</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse show" id="courses-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="courses.html">All Courses</a></li>
+                                <li class="nav-item"> <a class="nav-link" href="create-course.html">Create Course</a>
+                                </li>
+                                <li class="nav-item"> <a class="nav-link active" href="upload-videos.html">Upload
+                                        Videos</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#quiz-menu" aria-expanded="false"
+                            aria-controls="quiz-menu">
+                            <i class="icon-help menu-icon"></i>
+                            <span class="menu-title">Quizzes</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse" id="quiz-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="../quizzes/quiz-management.html">Manage
+                                        Quizzes</a></li>
+                                <li class="nav-item"> <a class="nav-link" href="../quizzes/quiz-builder.html">Create
+                                        Quiz</a></li>
+                                <li class="nav-item"> <a class="nav-link"
+                                        href="../quizzes/checkpoint-manager.html">Checkpoints</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-toggle="collapse" href="#student-menu" aria-expanded="false"
+                            aria-controls="student-menu">
+                            <i class="icon-head menu-icon"></i>
+                            <span class="menu-title">Student View</span>
+                            <i class="menu-arrow"></i>
+                        </a>
+                        <div class="collapse" id="student-menu">
+                            <ul class="nav flex-column sub-menu">
+                                <li class="nav-item"> <a class="nav-link" href="../student/student-courses.html">My
+                                        Courses</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../admin/segmentation-rules.html">
+                            <i class="icon-cog menu-icon"></i>
+                            <span class="menu-title">CGPA Rules</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="main-panel">
+                <div class="content-wrapper">
+                    <div class="row">
+                        <div class="col-md-12 grid-margin">
+                            <div class="row">
+                                <div class="col-12 col-xl-8 mb-4 mb-xl-0">
+                                    <h3 class="font-weight-bold">Upload Course Videos</h3>
+                                    <h6 class="font-weight-normal mb-0">Upload video materials to an existing course
+                                    </h6>
+                                </div>
+                                <div class="col-12 col-xl-4">
+                                    <div class="justify-content-end d-flex">
+                                        <a href="courses.html" class="btn btn-outline-secondary btn-icon-text">
+                                            <i class="ti-arrow-left btn-icon-prepend"></i>
+                                            Back to Courses
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="upload-videos-form">
+                        <div class="row">
+                            <!-- Select Course -->
+                            <div class="col-md-12 grid-margin stretch-card">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h4 class="card-title">Select Course</h4>
+                                        <div class="form-group">
+                                            <label for="select-course">Choose the course to upload videos to *</label>
+                                            <select class="js-example-basic-single w-100" id="select-course" required>
+                                                <option value="">Select Course</option>
+                                                <option value="1">CSC101 - Introduction to Computer Science (100 Level)
+                                                </option>
+                                                <option value="2">CSC201 - Data Structures and Algorithms (200 Level)
+                                                </option>
+                                                <option value="3">CSC301 - Database Management Systems (300 Level)
+                                                </option>
+                                                <option value="4">CSC401 - Artificial Intelligence (400 Level)</option>
+                                            </select>
+                                        </div>
+                                        <div class="size-limit-info">
+                                            <i class="ti-info-alt text-warning"></i>
+                                            <strong>File Size Limit:</strong> Maximum 500 MB per video file
+                                            <br>
+                                            <small>Larger files may take longer to upload. Ensure stable internet
+                                                connection.</small>
+                                        </div>
+                                        <div id="course-info" class="alert alert-info" style="display: none;">
+                                            <strong>Course Info:</strong>
+                                            <div id="course-details" class="mt-2"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Video Upload Section -->
+                        <div class="row">
+                            <div class="col-md-12 grid-margin stretch-card">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h4 class="card-title">Upload Videos</h4>
+                                        <p class="card-description">Upload video files for this course</p>
+
+                                        <div class="upload-area" id="upload-area">
+                                            <i class="icon-cloud-upload text-primary" style="font-size: 48px;"></i>
+                                            <h5 class="mt-3">Drag & Drop Videos Here</h5>
+                                            <p class="text-muted">or click to browse</p>
+                                            <p class="text-muted"><small>Supported formats: MP4, AVI, MOV, WMV (Max: 500
+                                                    MB each)</small></p>
+                                            <input type="file" id="video-input" accept="video/*" multiple
+                                                style="display: none;">
+                                        </div>
+
+                                        <div id="video-list" class="mt-4">
+                                            <!-- Uploaded videos will appear here -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Buttons -->
+                        <div class="row">
+                            <div class="col-md-12">
+                                <button type="submit" class="btn btn-primary btn-lg mr-2">
+                                    <i class="ti-upload"></i> Upload Videos
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-lg"
+                                    onclick="window.location.href='courses.html'">
+                                    Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <footer class="footer">
+                    <div class="d-sm-flex justify-content-center justify-content-sm-between">
+                        <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">Copyright © 2025
+                            EduFlipped. All rights reserved.</span>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script src="../vendors/js/vendor.bundle.base.js"></script>
+    <script src="../vendors/select2/select2.min.js"></script>
+    <script src="../js/off-canvas.js"></script>
+    <script src="../js/hoverable-collapse.js"></script>
+    <script src="../js/template.js"></script>
+    <script src="../js/settings.js"></script>
+    <script src="../js/todolist.js"></script>
+    <script>
+        // Initialize Select2
+        $(document).ready(function () {
+            $('.js-example-basic-single').select2();
+        });
+
+        // File size limit in bytes (500 MB)
+        const MAX_FILE_SIZE = 500 * 1024 * 1024;
+        // Upload area functionality
+        const uploadArea = document.getElementById('upload-area');
+        const videoInput = document.getElementById('video-input');
+        const videoList = document.getElementById('video-list');
+
+        uploadArea.addEventListener('click', () => videoInput.click());
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            handleFiles(files);
+        });
+
+        videoInput.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+        });
+
+        function handleFiles(files) {
+            for (let file of files) {
+                if (file.type.startsWith('video/')) {
+                    // Check file size limit
+                    if (file.size > MAX_FILE_SIZE) {
+                        alert(`File "${file.name}" exceeds the maximum size limit of 500 MB. Please choose a smaller file.`);
+                        continue;
+                    }
+                    addVideoToList(file);
+                }
+            }
+        }
+
+        function addVideoToList(file) {
+            const videoItem = document.createElement('div');
+            videoItem.className = 'video-item';
+
+            // Create video element to detect duration
+            const video = document.createElement('video');
+            video.preload = 'metadata';
+
+            video.onloadedmetadata = function () {
+                window.URL.revokeObjectURL(video.src);
+                const duration = video.duration;
+                const minutes = Math.floor(duration / 60);
+                const seconds = Math.floor(duration % 60);
+                const durationText = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+
+                // Update the duration display
+                const durationSpan = videoItem.querySelector('.video-duration');
+                if (durationSpan) {
+                    durationSpan.textContent = `Duration: ${durationText}`;
+                }
+            };
+
+            video.src = URL.createObjectURL(file);
+
+            // Calculate file size
+            const fileSizeMB = (file.size / 1024 / 1024).toFixed(2);
+            const sizeClass = file.size > MAX_FILE_SIZE * 0.8 ? 'text-warning' : 'text-muted';
+
+            videoItem.innerHTML = `
+        <div class="row align-items-center">
+          <div class="col-md-1">
+            <i class="icon-film text-primary" style="font-size: 32px;"></i>
+          </div>
+          <div class="col-md-4">
+            <h6 class="mb-1">${file.name}</h6>
+            <div class="video-metadata">
+              <span class="${sizeClass}">Size: ${fileSizeMB} MB</span> | 
+              <span class="video-duration text-muted">Duration: Detecting...</span>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="form-group mb-0">
+              <label class="mb-1">Module/Lesson Title</label>
+              <input type="text" class="form-control form-control-sm" placeholder="e.g., Introduction">
+            </div>
+          </div>
+          <div class="col-md-2">
+            <div class="form-group mb-0">
+              <label class="mb-1">Order</label>
+              <input type="number" class="form-control form-control-sm" value="1" min="1">
+            </div>
+          </div>
+          <div class="col-md-1">
+            <button type="button" class="btn btn-sm btn-outline-danger" onclick="this.parentElement.parentElement.parentElement.remove()">
+              <i class="ti-trash"></i>
+            </button>
+          </div>
+          <div class="col-md-1">
+            <button type="button" class="btn btn-sm btn-outline-info" onclick="playPreview(this)" title="Preview">
+              <i class="ti-control-play"></i>
+            </button>
+          </div>
+        </div>
+      `;
+            videoList.appendChild(videoItem);
+
+            // Store video file reference for preview
+            videoItem.videoFile = file;
+        }
+
+        // Preview function
+        function playPreview(btn) {
+            const videoItem = btn.closest('.video-item');
+            if (videoItem.videoFile) {
+                const videoUrl = URL.createObjectURL(videoItem.videoFile);
+                const previewWindow = window.open('', 'Video Preview', 'width=800,height=600');
+                previewWindow.document.write(`
+                    <html>
+                        <head><title>Video Preview</title></head>
+                        <body style="margin:0;background:#000;">
+                            <video controls autoplay style="width:100%;height:100%;" src="${videoUrl}"></video>
+                        </body>
+                    </html>
+                `);
+            }
+        }
+
+        // Course selection
+        document.getElementById('select-course').addEventListener('change', function () {
+            const courseInfo = document.getElementById('course-info');
+            const courseDetails = document.getElementById('course-details');
+
+            if (this.value) {
+                courseInfo.style.display = 'block';
+                courseDetails.innerHTML = `
+          <p class="mb-1"><strong>Course:</strong> ${this.options[this.selectedIndex].text}</p>
+          <p class="mb-0"><strong>CGPA Rules:</strong> Global rules apply (students can access all videos with duration limits based on CGPA)</p>
+        `;
+            } else {
+                courseInfo.style.display = 'none';
+            }
+        });
+
+        // Form submission
+        document.getElementById('upload-videos-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const courseId = document.getElementById('select-course').value;
+            if (!courseId) {
+                alert('Please select a course first!');
+                return;
+            }
+
+            const videos = [];
+            document.querySelectorAll('.video-item').forEach(marker => {
+                const inputs = marker.querySelectorAll('input');
+                videos.push({
+                    title: inputs[0].value || 'Untitled',
+                    order: inputs[1].value
+                });
+            });
+
+            if (videos.length === 0) {
+                alert('Please upload at least one video!');
+                return;
+            }
+
+            // Save to localStorage
+            const courseVideos = JSON.parse(localStorage.getItem('courseVideos') || '{}');
+            courseVideos[courseId] = videos;
+            localStorage.setItem('courseVideos', JSON.stringify(courseVideos));
+
+            alert('Videos uploaded successfully!');
+            window.location.href = 'courses.html';
+        });
+    </script>
+</body>
+
+</html>
